@@ -1,5 +1,52 @@
 # DrugDesignAI-Benchmark
 
+## Paper
+
+**Systematic Benchmarking of AI-Based Molecular Generation Models for
+Structure-Based Drug Design**
+
+Himansu Kumar<sup>1,†</sup>, Zhengxiao Yang<sup>1,†</sup>, Yankai
+Yu<sup>2</sup>, Jianguo Wen<sup>1</sup>, Pora Kim<sup>1</sup>, and Xiaobo
+Zhou<sup>1,*</sup>
+
+**Preprint:** [bioRxiv v1](https://www.biorxiv.org/content/10.64898/2026.08.14.744939v1)
+· **DOI:** [10.64898/2026.08.14.744939](https://doi.org/10.64898/2026.08.14.744939)
+
+<sup>†</sup> Himansu Kumar and Zhengxiao Yang contributed equally to this
+work. See [Citation](#citation) for affiliations, correspondence information,
+and a copyable citation.
+
+## Abstract
+
+Generative artificial intelligence is accelerating molecular design, yet the
+relative suitability of available models for different targets and stages of
+preclinical drug discovery remains unclear. Here we benchmarked 12 molecular
+generation and optimization methods across 176 curated protein–ligand systems
+spanning diverse therapeutic target classes, with experimentally validated
+ligands providing reference chemical space. The evaluated methods encompassed
+pocket-conditioned 3D generation, diffusion and flow-based modeling,
+autoregressive construction, reference-conditioned optimization and
+synthesis-aware design. Performance was assessed using operational robustness,
+chemical validity, uniqueness, molecular and scaffold diversity, quantitative
+estimate of drug-likeness, synthetic accessibility, docking, physicochemical
+and ADMET properties, and computational resource requirements. The results
+revealed architecture-dependent trade off such as receptor-conditioned methods
+exploited binding-pocket geometry, flow-based approaches enabled efficient
+sampling, reference-conditioned methods favored analogue generation, and
+synthesis-aware approaches improved chemical feasibility, but no method
+consistently optimized all criteria. To address the functional potential of
+generated molecules, we further developed a state-aware functional classifier
+(SAFC) that integrates molecular dynamics derived receptor ensembles, ensemble
+docking and protein ligand interaction graphs. SAFC provided dynamics-aware
+functional activity rankings for generated molecules that were partly
+complementary to docking, drug-likeness and synthetic accessibility scores.
+These findings support hybrid, stage specific deployment of generative models
+rather than reliance on any single architecture or evaluation metric. This
+study provides practical guidelines for generative AI based preclinical drug
+development processes.
+
+## Repository overview
+
 This repository organizes data, executable materials, and traceability records
 for a benchmark of 12 molecular-generation workflows. The local release
 contains 176 benchmark targets, a standardized 97-target molecule release, and
@@ -10,32 +57,6 @@ a BRAF/3SKC SAFC case study with its 2FB8, 1UWH, and 3SKC receptor ensemble.
 *Figure 1. Overview of the benchmark, from target and model selection through
 molecule generation, molecular-property and docking evaluation, ADMET
 assessment, and state-aware functional prioritization.*
-
-## Associated manuscript
-
-This repository accompanies the bioRxiv preprint **“Systematic
-Benchmarking of AI-Based Molecular Generation Models for Structure-Based Drug
-Design.”** The study compares 12 molecular-generation and optimization methods
-across 176 curated protein-ligand systems. Its evaluation spans operational
-robustness, chemical validity and uniqueness, molecular and scaffold diversity,
-drug-likeness, synthetic accessibility, docking, physicochemical and ADMET
-properties, and computational resource requirements.
-
-The manuscript reports architecture-dependent trade-offs rather than a single
-universally best method. Receptor-conditioned, flow-based,
-reference-conditioned, and synthesis-aware approaches show different strengths,
-supporting hybrid, stage-specific model selection. The BRAF case study extends
-the benchmark with a state-aware functional classifier (SAFC) that combines
-molecular-dynamics-derived receptor ensembles, ensemble docking, and
-protein-ligand interaction graphs; its rankings are treated as complementary to
-docking, drug-likeness, and synthetic-accessibility scores.
-
-Version 1 was posted on bioRxiv on 17 August 2026 and is available at
-[bioRxiv](https://www.biorxiv.org/content/10.64898/2026.08.14.744939v1)
-([doi:10.64898/2026.08.14.744939](https://doi.org/10.64898/2026.08.14.744939)).
-The full manuscript is linked rather than duplicated in this repository. See
-[Citation](#citation) for the author list, equal-contribution statement,
-affiliations, and correspondence information.
 
 ## Current contents
 
