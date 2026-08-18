@@ -1,2 +1,0 @@
-SMILES
-CN1CCCN=C1/C=C\c1cccs1

@@ -1,0 +1,13 @@
+tool	raw_target_identifiers	mapped_identifiers	unmapped_identifiers	canonical_targets	mapping_coverage_percent
+TargetDiff	174	174	0	174	100.0
+PFM	173	173	0	173	100.0
+DrugFlow	163	163	0	163	100.0
+FlowMol	175	175	0	175	100.0
+FLOWR	164	164	0	164	100.0
+REINVENT4	114	114	0	114	100.0
+Pocket2Mol	175	175	0	175	100.0
+MolJO	175	175	0	175	100.0
+PrexSyn	163	163	0	163	100.0
+SynFormer	164	164	0	164	100.0
+ReaSyn	151	151	0	151	100.0
+ShEPhERD	165	165	0	165	100.0

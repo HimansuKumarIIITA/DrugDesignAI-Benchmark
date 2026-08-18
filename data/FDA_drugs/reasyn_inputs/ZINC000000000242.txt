@@ -1,2 +1,0 @@
-SMILES
-CN(C)CCO[C@@](C)(c1ccccc1)c1ccccn1

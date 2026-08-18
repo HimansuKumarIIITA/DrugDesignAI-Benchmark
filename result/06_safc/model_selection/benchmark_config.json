@@ -1,0 +1,22 @@
+{
+  "models": [
+    "rf",
+    "rf_regularized",
+    "extra_trees",
+    "hist_gb",
+    "logistic",
+    "rbf_svm"
+  ],
+  "n_folds": 5,
+  "cv_split_mode": "scaffold",
+  "sampling": "repeated_pos_undersample",
+  "sampling_group": "ligand",
+  "sampling_repeats": 15,
+  "sampling_target_ratio": 1.0,
+  "seed": 42,
+  "threads": 16,
+  "feature_aggregator": "mean",
+  "feature_block": "all",
+  "feature_scale": "estimator_specific",
+  "bootstrap_iterations": 2000
+}

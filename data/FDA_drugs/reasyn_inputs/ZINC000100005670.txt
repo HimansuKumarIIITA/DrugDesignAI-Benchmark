@@ -1,2 +1,0 @@
-SMILES
-Cn1c(=O)c2[nH]c(Br)nc2n(C)c1=O

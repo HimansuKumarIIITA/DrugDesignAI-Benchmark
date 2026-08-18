@@ -1,0 +1,5 @@
+record_id	state_or_scope	artifact_type	status	external_location	sha256	notes
+braf_type1_md	BRAF_Type1_2FB8	MD system and trajectory	not_retained	unknown		Configuration references a 500 ns run; no trajectory file was found in the supplied workspace or training archive.
+braf_type2_md	BRAF_Type2_1UWH	MD system and trajectory	not_retained	unknown		Configuration references a 500 ns run; no trajectory file was found in the supplied workspace or training archive.
+braf_type12_md	BRAF_Type12_3SKC	MD system and trajectory	not_retained	unknown		Configuration references a 500 ns run; no trajectory file was found in the supplied workspace or training archive.
+braf_mmgbsa	BRAF generated-candidate follow-up	MM/GBSA or MM/PBSA result	not_found	unknown		No BRAF binding-energy input or result was found; future estimates must be reported as exploratory trajectory-based interaction energies.

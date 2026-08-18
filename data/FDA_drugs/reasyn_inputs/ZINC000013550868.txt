@@ -1,2 +1,0 @@
-SMILES
-C/C(O)=N\c1ccc(O)cc1

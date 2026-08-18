@@ -1,0 +1,4 @@
+metric	metric_label	primary_metric	targets	tools	friedman_statistic	raw_p_value	fdr_p_value	significant_fdr_0p05
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	True	97	12	354.014714003945	3.4269246528005424e-69	1.0280773958401629e-68	True
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	False	97	12	279.90338983050844	1.4855419837976867e-53	2.2283129756965304e-53	True
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	False	97	12	247.3874700718278	9.84374596396203e-47	9.84374596396203e-47	True

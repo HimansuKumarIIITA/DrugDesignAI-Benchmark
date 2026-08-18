@@ -1,2 +1,0 @@
-SMILES
-O=c1[nH]cc(F)c(=O)[nH]1

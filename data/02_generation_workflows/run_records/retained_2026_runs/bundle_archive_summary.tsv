@@ -1,0 +1,13 @@
+method	run_records	unique_targets	elapsed_records	vram_records	failure_history_records	current_failure_targets	explicit_seed_records	status_counts_json
+PFM	175	175	175	174	0	0	175	"{""skipped"":1,""success"":174}"
+MolJO	175	175	175	175	0	0	175	"{""success"":175}"
+FlowMol	175	175	175	175	0	0	175	"{""success"":175}"
+DrugFlow	175	175	175	175	12	12	175	"{""failed"":12,""success"":163}"
+TargetDiff	180	175	180	180	5	0	180	"{""failed"":5,""success"":175}"
+FLOWR	176	176	176	176	12	12	0	"{""complete"":164,""failed"":12}"
+Pocket2Mol	176	176	176	176	1	1	0	"{""complete"":175,""failed"":1}"
+PrexSyn	164	164	164	0	0	0	0	"{""success"":164}"
+ReaSyn	164	164	164	0	11	11	0	"{""failed_or_empty_exit_124"":11,""success"":153}"
+REINVENT4_Mol2Mol	176	176	176	0	62	62	0	"{""failed_rc_1"":62,""success"":114}"
+ShEPhERD	176	176	176	176	11	11	176	"{""complete"":154,""failed"":11,""partial"":11}"
+SynFormer	164	164	164	0	0	0	0	"{""success"":164}"

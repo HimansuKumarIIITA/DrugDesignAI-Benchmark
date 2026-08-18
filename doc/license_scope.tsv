@@ -1,0 +1,14 @@
+path_or_material	default_license_or_status	qualification
+scripts/**	Apache-2.0	Original benchmark code only; an explicit file-level or upstream notice overrides this default.
+config/**	Apache-2.0	Original executable configuration only; copied upstream fragments retain their source terms.
+README.md; LICENSING.md; original doc/**	CC-BY-4.0	Applies to original documentation and annotations, excluding quoted or reproduced third-party material.
+original figure/**	CC-BY-4.0	Applies where the project holds rights; source images or third-party components retain their original terms.
+original result/** tables and analysis outputs	CC-BY-4.0	Applies to project-created copyright/database contributions and only where redistribution is authorized.
+data/06_safc/model_development/model_artifacts/extra_trees/checkpoints/**	CC-BY-4.0	Project-trained selected model artifacts; loading serialized files requires a trusted compatible environment.
+data/01_benchmark_dataset/source_datasets/archives/**	third-party source terms	Underlying AlignDockBench, PoseBusters, PLINDER, PDB-linked, and related source material is not relicensed.
+data/02_generation_workflows/** raw/native upstream outputs	third-party or mixed	Repository manifests and original annotations may be CC-BY-4.0; underlying workflow outputs and dependencies retain applicable source terms.
+data/03_smiles_standardization_and_measurements/**	mixed	Project standardization/index contributions may be CC-BY-4.0; source generated molecules retain applicable upstream terms.
+data/05_admet/** and result/05_admet/**	mixed	Project tables/analysis may be CC-BY-4.0; ADMET-AI software/model assets and source inputs retain their own terms.
+ChEMBL/PDB-linked/source-provided records	third-party source terms	Project curation and analysis do not relicense underlying source records.
+upstream code, weights, catalogs, indices, and environments	not covered	Obtain separately under each provider's license; no redistribution right is inferred.
+held BRAF training ZIP	hold / mixed rights	Contains legacy material and bundled Vina-GPU; curate and review rights before publication.

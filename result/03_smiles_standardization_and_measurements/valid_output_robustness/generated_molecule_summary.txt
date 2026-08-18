@@ -1,0 +1,17 @@
+            molecule_rows  unique_molecules  unique_smiles  targets
+tool                                                               
+DrugFlow            10641             10641          10488       97
+FLOWR                9695              9695           9674       97
+FlowMol              9699              9699           9653       97
+MolJO                9689              9689           9256       97
+PFM                  9449              9449           9377       97
+Pocket2Mol          10749             10749          10385       97
+PrexSyn              9065              9065           9006       97
+REINVENT4            9499              9499           9185       97
+ReaSyn               8526              8526           8453       97
+ShEPhERD             9609              9609           9608       97
+SynFormer            9105              9105           9028       97
+TargetDiff           8700              8700           8653       97
+
+Total rows: 114,426
+Total unique SMILES: 112,035

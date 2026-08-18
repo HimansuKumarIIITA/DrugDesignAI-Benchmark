@@ -1,0 +1,41 @@
+benchmark:
+  name: DrugDesignAI-Benchmark
+  systems: 176
+  requested_molecules_per_target: 100
+  random_seed: 2026
+  cohorts:
+    AlignDockBench: 61
+    PoseBusters: 40
+    PLINDER: 75
+
+execution:
+  mode: sequential_target_wise
+  gpu: NVIDIA_A100
+  gpus_per_process: 1
+  cpu_cores_per_process: 1
+
+standardization:
+  toolkit: RDKit
+  retain_largest_fragment: true
+  canonical_isomeric_smiles: true
+
+thresholds:
+  qed: 0.70
+  normalized_sa: 0.667
+  raw_sa_maximum: 4.0
+  vina_kcal_per_mol: -7.0
+  near_complete_valid_molecules: 90
+
+models:
+  - TargetDiff
+  - Pocket2Mol
+  - FlowMol
+  - DrugFlow
+  - PFM
+  - ShEPhERD
+  - FLOWR
+  - SynFormer
+  - ReaSyn
+  - REINVENT4
+  - PrexSyn
+  - MolJO

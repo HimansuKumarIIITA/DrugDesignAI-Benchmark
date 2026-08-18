@@ -1,2 +1,0 @@
-SMILES
-O=C(O)CCCc1ccc(N(CCCl)CCCl)cc1

@@ -1,2 +1,0 @@
-SMILES
-CC(=O)N[C@@H](CS)C(=O)O

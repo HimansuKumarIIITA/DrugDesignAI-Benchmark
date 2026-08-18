@@ -1,2 +1,0 @@
-SMILES
-N[C@@H](CO)C(=O)O

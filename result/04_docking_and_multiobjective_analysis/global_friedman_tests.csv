@@ -1,0 +1,3 @@
+metric,n_targets,friedman_statistic,friedman_p
+target-normalized median docking,65,361.17386626499564,1.0452496028791204e-70
+triple-pass rate,65,259.53919629231893,2.8015986645684724e-49

@@ -1,2 +1,0 @@
-SMILES
-CC(C)(C)CC(C)(C)c1ccc(OCCOCC[N+](C)(C)Cc2ccccc2)cc1

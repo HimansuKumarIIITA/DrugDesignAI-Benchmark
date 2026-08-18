@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smd-generation-benchmark"
+version = "0.1.0"
+description = "Portable runners and resource logging for 12 molecular generation methods"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+data = ["rdkit"]
+test = ["pytest"]
+
+[project.scripts]
+smd-benchmark = "smd_benchmark.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

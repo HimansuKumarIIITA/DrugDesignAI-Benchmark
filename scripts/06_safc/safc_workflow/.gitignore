@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+
+# User-supplied inputs and all generated outputs
+inputs/*
+!inputs/README.md
+md/*
+!md/README.md
+docking/
+graphs/
+logs/
+models/
+splits/
+
+# Analysis scripts/docs stay tracked; generated analysis files do not.
+analysis/*
+!analysis/README.md
+!analysis/*.sh
+!analysis/*.py
+
+# Large molecular artifacts
+*.cpt
+*.edr
+*.gro
+*.log
+*.pdb
+*.pdbqt
+*.tpr
+*.trr
+*.xtc
+*.xvg
+*.zip

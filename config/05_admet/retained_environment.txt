@@ -1,0 +1,12 @@
+# Environment recorded from the retained ADME inference installation
+python=3.10
+admet-ai=1.4.0
+rdkit=2026.3.4
+numpy=1.26.4
+pandas=2.1.4
+matplotlib=3.10.9
+seaborn=0.13.2
+scipy=1.15.3
+
+# The toxicity notebook additionally imports statsmodels. Its exact retained
+# statsmodels version was not recoverable from the supplied result folder.

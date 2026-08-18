@@ -1,0 +1,25 @@
+{
+  "input_preparation_failures": 1,
+  "metadata_zip": "smd-generation-run-metadata.zip",
+  "methods": [
+    "PFM",
+    "MolJO",
+    "FlowMol",
+    "DrugFlow",
+    "TargetDiff",
+    "FLOWR",
+    "Pocket2Mol",
+    "PrexSyn",
+    "ReaSyn",
+    "REINVENT4_Mol2Mol",
+    "ShEPhERD",
+    "SynFormer"
+  ],
+  "native_target_directories": 176,
+  "normalized_pocket_files": 175,
+  "payload_bytes": 19813371988,
+  "payload_files": 55078,
+  "payload_mode": "hardlink",
+  "runnable_manifest_targets": 175,
+  "schema_version": 1
+}

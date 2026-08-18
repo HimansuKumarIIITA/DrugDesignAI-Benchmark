@@ -1,0 +1,40 @@
+; NVT equilibration (200 ps)
+title                   = NVT equilibration
+define                  = -DPOSRES
+
+integrator              = md
+nsteps                  = 100000
+dt                      = 0.002
+
+nstxout                 = 500
+nstvout                 = 500
+nstlog                  = 500
+nstenergy               = 500
+
+continuation            = no
+constraint_algorithm    = lincs
+constraints             = h-bonds
+lincs_iter              = 1
+lincs_order             = 4
+
+cutoff-scheme           = Verlet
+nstlist                 = 10
+rcoulomb                = 1.0
+rvdw                    = 1.0
+pbc                     = xyz
+
+coulombtype             = PME
+pme_order               = 4
+fourierspacing          = 0.16
+DispCorr                = EnerPres
+
+tcoupl                  = V-rescale
+tc-grps                 = Protein non-Protein
+tau_t                   = 0.1 0.1
+ref_t                   = 300 300
+
+pcoupl                  = no
+
+gen_vel                 = yes
+gen_temp                = 300
+gen_seed                = -1

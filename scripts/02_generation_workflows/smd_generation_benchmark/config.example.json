@@ -1,0 +1,108 @@
+{
+  "benchmark": {
+    "output_root": "outputs",
+    "num_samples": 100,
+    "gpu_id": 0,
+    "base_seed": 2026,
+    "monitor_interval_sec": 5
+  },
+  "methods": {
+    "pfm": {
+      "repo": "upstreams/PFM",
+      "python": "environments/pfm/bin/python",
+      "sampling_config": "local-configs/pfm_sampling.yml",
+      "sampler": "guidance"
+    },
+    "moljo": {
+      "repo": "upstreams/MolCRAFT/MolJO",
+      "python": "environments/moljo/bin/python",
+      "sampling_config": "upstreams/MolCRAFT/MolJO/configs/test_opt.yaml",
+      "backbone_checkpoint": "checkpoints/moljo/backbone-mol_stable.ckpt",
+      "backbone_config": "checkpoints/moljo/config.yaml",
+      "objective": "vina_sa",
+      "sample_steps": 200,
+      "sample_num_atoms": "prior",
+      "pos_grad_weight": 50,
+      "type_grad_weight": 50,
+      "guide_mode": "param_naive"
+    },
+    "flowmol": {
+      "repo": "upstreams/FlowMol",
+      "python": "environments/flowmol/bin/python",
+      "model": "upstreams/FlowMol/flowmol/trained_models/flowmol3",
+      "n_timesteps": 250,
+      "batch_size": 100
+    },
+    "drugflow": {
+      "repo": "upstreams/DrugFlow",
+      "python": "environments/drugflow/bin/python",
+      "checkpoint": "checkpoints/drugflow/drugflow.ckpt",
+      "data_dir": "upstreams/DrugFlow/src/default",
+      "gnina": "environments/drugflow/bin/gnina",
+      "batch_size": 32,
+      "pocket_cutoff": 8.0
+    },
+    "targetdiff": {
+      "repo": "upstreams/targetdiff",
+      "python": "environments/targetdiff/bin/python",
+      "checkpoint": "upstreams/targetdiff/pretrained_models/pretrained_diffusion.pt",
+      "sampling_config": "upstreams/targetdiff/configs/sampling.yml",
+      "batch_size": 100
+    },
+    "flowr": {
+      "repo": "upstreams/flowr",
+      "python": "environments/flowr/bin/python",
+      "checkpoint": "checkpoints/flowr/flowr.ckpt",
+      "batch_cost": 100,
+      "pocket_cutoff": 6,
+      "max_sample_iter": 20
+    },
+    "pocket2mol": {
+      "repo": "upstreams/Pocket2Mol",
+      "python": "environments/pocket2mol/bin/python",
+      "checkpoint": "checkpoints/pocket2mol/pretrained_Pocket2Mol.pt",
+      "sample_script": "sample_for_pdb.py",
+      "bbox_size": 23.0,
+      "beam_size": 300,
+      "max_steps": 50
+    },
+    "prexsyn": {
+      "repo": "upstreams/prexsyn",
+      "python": "environments/prexsyn/bin/python",
+      "model": "checkpoints/prexsyn/v1_converted.ckpt",
+      "max_length": 16
+    },
+    "reasyn": {
+      "repo": "upstreams/ReaSyn",
+      "python": "environments/reasyn/bin/python",
+      "model": "checkpoints/reasyn/model.ckpt",
+      "runner": "scripts/sample.py",
+      "exhaustiveness": 100,
+      "reward_model": "jnk3"
+    },
+    "reinvent4_mol2mol": {
+      "repo": "upstreams/REINVENT4",
+      "python": "environments/reinvent4/bin/python",
+      "model": "checkpoints/reinvent4/mol2mol_medium_similarity.prior",
+      "strategy": "multinomial",
+      "temperature": 1.0
+    },
+    "shepherd": {
+      "repo": "upstreams/shepherd",
+      "python": "environments/shepherd/bin/python",
+      "checkpoint": "checkpoints/shepherd/x1x3x4_diffusion_mosesaq_20240824_submission.ckpt",
+      "helper": "helpers/shepherd_generate.py",
+      "batch_size": 10,
+      "steps": 400
+    },
+    "synformer": {
+      "repo": "upstreams/synformer",
+      "python": "environments/synformer/bin/python",
+      "model": "checkpoints/synformer/sf_ed_default.ckpt",
+      "sample_script": "scripts/sample.py",
+      "search_width": 64,
+      "exhaustiveness": 100,
+      "time_limit": 1800
+    }
+  }
+}

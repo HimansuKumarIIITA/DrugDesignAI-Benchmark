@@ -1,2 +1,0 @@
-SMILES
-CN1C[C@@H]2c3cc(Cl)ccc3Oc3ccccc3[C@@H]2C1

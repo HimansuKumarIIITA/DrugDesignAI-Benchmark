@@ -1,2 +1,0 @@
-SMILES
-N=C(N)N

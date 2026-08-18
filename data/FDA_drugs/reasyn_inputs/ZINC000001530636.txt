@@ -1,2 +1,0 @@
-SMILES
-N=C(N)Nc1nc(CSCCC(=N)NS(N)(=O)=O)cs1

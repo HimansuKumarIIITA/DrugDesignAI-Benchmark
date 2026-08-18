@@ -1,0 +1,258 @@
+case:
+  target: BRAF
+  benchmark_system: BRAF/3SKC
+  generation_structure: 3SKC
+  receptor_ensemble:
+  - 2FB8
+  - 1UWH
+  - 3SKC
+published_selected_manifest: ../../../data/06_safc/braf_application/receptor_ensemble/selected_receptors_with_boxes.csv
+pocket_resids:
+- 450
+- 452
+- 457
+- 459
+- 461
+- 462
+- 463
+- 464
+- 465
+- 468
+- 469
+- 470
+- 471
+- 472
+- 473
+- 474
+- 479
+- 480
+- 481
+- 482
+- 483
+- 484
+- 485
+- 498
+- 501
+- 502
+- 503
+- 504
+- 505
+- 506
+- 507
+- 508
+- 509
+- 511
+- 512
+- 513
+- 514
+- 515
+- 516
+- 517
+- 518
+- 519
+- 520
+- 525
+- 526
+- 527
+- 528
+- 529
+- 530
+- 531
+- 532
+- 533
+- 534
+- 535
+- 536
+- 537
+- 538
+- 543
+- 544
+- 563
+- 564
+- 566
+- 567
+- 570
+- 572
+- 573
+- 575
+- 576
+- 577
+- 578
+- 579
+- 580
+- 581
+- 582
+- 583
+- 584
+- 586
+- 587
+- 590
+- 591
+- 592
+- 593
+- 594
+- 595
+- 596
+selection_region_resids:
+- 450
+- 452
+- 457
+- 459
+- 461
+- 462
+- 463
+- 464
+- 465
+- 468
+- 469
+- 470
+- 471
+- 472
+- 473
+- 474
+- 479
+- 480
+- 481
+- 482
+- 483
+- 484
+- 485
+- 498
+- 501
+- 502
+- 503
+- 504
+- 505
+- 506
+- 507
+- 508
+- 509
+- 511
+- 512
+- 513
+- 514
+- 515
+- 516
+- 517
+- 518
+- 519
+- 520
+- 525
+- 526
+- 527
+- 528
+- 529
+- 530
+- 531
+- 532
+- 533
+- 534
+- 535
+- 536
+- 537
+- 538
+- 543
+- 544
+- 563
+- 564
+- 566
+- 567
+- 570
+- 572
+- 573
+- 575
+- 576
+- 577
+- 578
+- 579
+- 580
+- 581
+- 582
+- 583
+- 584
+- 586
+- 587
+- 590
+- 591
+- 592
+- 593
+- 594
+- 595
+- 596
+feature_hetero_resnames: []
+state_metrics:
+  primary_distance:
+    enabled: false
+    name: R81_D473_CA_distance
+    residue_a: 81
+    residue_b: 473
+  secondary_loop:
+    enabled: false
+    name: loop_spread
+    start: null
+    end: null
+state_selection:
+  pooled_across_states: true
+  rmsd_dedup_angstrom: 0.9
+  max_total_quick: 15
+  max_total_full: 50
+  max_per_state_quick: 15
+  max_per_state_full: 50
+states:
+  BRAF_Type1_2FB8:
+    enabled: true
+    functional_state: BRAF_Type1
+    pdb_id: 2FB8
+    md_dir: inputs/md_systems/BRAF_Type1_2FB8/replica{replica}
+    snap_dir: inputs/receptor_candidates/BRAF_Type1_2FB8
+    candidate_manifest: inputs/receptor_candidates/BRAF_Type1_2FB8/manifest.csv
+    selection_chain: null
+    receptor:
+      gromacs_selection: group "Protein"
+      fit_group: Backbone
+      cofactor_aliases: []
+      expected_residue_counts: {}
+      max_cofactor_protein_distance_angstrom: null
+    gate:
+      metric: R81_D473_CA_distance
+      min: null
+      max: null
+    published_selected_dir: ../../../data/06_safc/braf_application/receptor_ensemble/receptors/BRAF_Type1_2FB8
+  BRAF_Type2_1UWH:
+    enabled: true
+    functional_state: BRAF_Type2
+    pdb_id: 1UWH
+    md_dir: inputs/md_systems/BRAF_Type2_1UWH/replica{replica}
+    snap_dir: inputs/receptor_candidates/BRAF_Type2_1UWH
+    candidate_manifest: inputs/receptor_candidates/BRAF_Type2_1UWH/manifest.csv
+    selection_chain: null
+    receptor:
+      gromacs_selection: group "Protein"
+      fit_group: Backbone
+      cofactor_aliases: []
+      expected_residue_counts: {}
+      max_cofactor_protein_distance_angstrom: null
+    gate:
+      metric: R81_D473_CA_distance
+      min: null
+      max: null
+    published_selected_dir: ../../../data/06_safc/braf_application/receptor_ensemble/receptors/BRAF_Type2_1UWH
+  BRAF_Type12_3SKC:
+    enabled: true
+    functional_state: BRAF_Type12
+    pdb_id: 3SKC
+    md_dir: inputs/md_systems/BRAF_Type12_3SKC/replica{replica}
+    snap_dir: inputs/receptor_candidates/BRAF_Type12_3SKC
+    candidate_manifest: inputs/receptor_candidates/BRAF_Type12_3SKC/manifest.csv
+    selection_chain: null
+    receptor:
+      gromacs_selection: group "Protein"
+      fit_group: Backbone
+      cofactor_aliases: []
+      expected_residue_counts: {}
+      max_cofactor_protein_distance_angstrom: null
+    gate:
+      metric: R81_D473_CA_distance
+      min: null
+      max: null
+    published_selected_dir: ../../../data/06_safc/braf_application/receptor_ensemble/receptors/BRAF_Type12_3SKC

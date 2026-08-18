@@ -1,0 +1,37 @@
+metric	metric_label	tool	targets	median_metric_value	mean_metric_value	median_within_target_rank	mean_within_target_rank
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	TargetDiff	97	0.8526315789473684	0.7829606815231354	2.0	2.484536082474227
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	PFM	97	0.9696969696969697	0.8449741375757441	5.5	5.489690721649485
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	DrugFlow	97	0.963302752293578	0.8678061737330969	5.0	5.742268041237113
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	FlowMol	97	0.96	0.9586587524731854	5.5	5.783505154639175
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	FLOWR	97	0.98	0.9208767668266932	7.0	6.670103092783505
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	REINVENT4	97	1.0	0.8950421623235059	9.0	8.087628865979381
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	Pocket2Mol	97	0.8737864077669902	0.8473992845897572	3.0	3.829896907216495
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	MolJO	97	1.0	0.9874059551968242	10.0	9.530927835051546
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	PrexSyn	97	1.0	0.8957244276605151	9.0	8.010309278350515
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	SynFormer	97	1.0	0.8967456140521713	9.0	7.829896907216495
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	ReaSyn	97	1.0	0.9129758091573905	9.0	7.984536082474227
+any_positive_rate	Molecules with ≥1 predicted toxicity liability	ShEPhERD	97	0.97	0.9268863442368225	7.0	6.556701030927835
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	TargetDiff	97	2.375	2.327740124639453	4.0	4.634020618556701
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	PFM	97	3.01	2.65100364315281	6.0	6.283505154639175
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	DrugFlow	97	2.9478260869565216	2.87418848978612	7.0	7.0
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	FlowMol	97	2.4	2.4195386858273458	5.0	5.345360824742268
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	FLOWR	97	2.78	2.8475781802880475	7.0	6.896907216494846
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	REINVENT4	97	2.82	2.759677088512552	6.0	6.046391752577319
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	Pocket2Mol	97	2.0384615384615383	2.245784373047001	4.0	4.546391752577319
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	MolJO	97	5.78	5.483519988438986	12.0	11.783505154639176
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	PrexSyn	97	2.84	2.80511863511614	6.5	6.427835051546392
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	SynFormer	97	2.73	2.79034529665818	7.0	6.536082474226804
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	ReaSyn	97	2.74	2.851017800709227	7.0	6.530927835051546
+mean_positive_endpoints	Mean predicted-positive toxicity endpoints	ShEPhERD	97	2.59	2.637848706161047	6.0	5.969072164948454
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	TargetDiff	97	0.23595505617977527	0.24991130077076054	6.0	5.489690721649485
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	PFM	97	0.3469387755102041	0.30492158964614874	7.0	6.654639175257732
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	DrugFlow	97	0.32786885245901637	0.3406896500796394	7.0	7.030927835051546
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	FlowMol	97	0.21	0.21022909507445592	5.0	5.484536082474227
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	FLOWR	97	0.31	0.3260304071644277	7.0	6.84020618556701
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	REINVENT4	97	0.17	0.3041702287801841	5.0	5.628865979381444
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	Pocket2Mol	97	0.17164179104477612	0.2091025120160197	4.0	4.835051546391752
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	MolJO	97	0.83	0.7569434296680247	12.0	11.597938144329897
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	PrexSyn	97	0.3	0.332090849775895	6.0	6.27319587628866
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	SynFormer	97	0.22	0.3391181417449694	6.0	6.221649484536083
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	ReaSyn	97	0.25	0.34779586674355134	6.0	6.335051546391752
+high_burden_rate	Molecules with ≥4 predicted-positive endpoints	ShEPhERD	97	0.24	0.2548592535697859	6.0	5.608247422680412

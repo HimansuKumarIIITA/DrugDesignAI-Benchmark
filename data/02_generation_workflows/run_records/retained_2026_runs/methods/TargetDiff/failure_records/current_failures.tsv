@@ -1,0 +1,1 @@
+run_id	method	source_kind	source_row	target_index	target_id	start_utc	end_utc	num_samples	seed	status	exit_code	elapsed_sec	gpu_id	vram_max_mib	vram_mean_mib	gpu_util_max_pct	gpu_util_mean_pct	cpu_rss_max_mib	cpu_rss_mean_mib	cpu_percent_max	cpu_percent_mean	monitor_samples	log_path_recorded	output_path_recorded

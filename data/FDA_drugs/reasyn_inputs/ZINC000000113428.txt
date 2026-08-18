@@ -1,2 +1,0 @@
-SMILES
-c1ccc2c(c1)CCC[C@@H]2C1=NCCN1

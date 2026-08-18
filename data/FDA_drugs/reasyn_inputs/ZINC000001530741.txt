@@ -1,2 +1,0 @@
-SMILES
-CNCCC=C1c2ccccc2CCc2ccccc21

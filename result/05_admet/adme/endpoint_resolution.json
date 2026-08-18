@@ -1,0 +1,18 @@
+{
+  "solubility": "Solubility_AqSolDB",
+  "caco2": "Caco2_Wang",
+  "hia": "HIA_Hou",
+  "bioavailability": "Bioavailability_Ma",
+  "pgp": "Pgp_Broccatelli",
+  "bbb": "BBB_Martins",
+  "ppb": "PPBR_AZ",
+  "vdss": "VDss_Lombardo",
+  "cyp1a2": "CYP1A2_Veith",
+  "cyp2c9": "CYP2C9_Veith",
+  "cyp2c19": "CYP2C19_Veith",
+  "cyp2d6": "CYP2D6_Veith",
+  "cyp3a4": "CYP3A4_Veith",
+  "clearance_hepatocyte": "Clearance_Hepatocyte_AZ",
+  "clearance_microsome": "Clearance_Microsome_AZ",
+  "half_life": "Half_Life_Obach"
+}

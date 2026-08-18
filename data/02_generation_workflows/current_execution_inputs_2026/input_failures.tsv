@@ -1,0 +1,2 @@
+index	master_id	cohort	protein_file	ligand_file	error
+139	PL_5ohe__2__1.C_1.D__1.N_1.O	PLINDER	${EXTERNAL_SOURCE_ROOT}/BenchMarking/MasterBenchmarkSource_Complete/targets/PL_5ohe__2__1.C_1.D__1.N_1.O/protein.pdb	${EXTERNAL_SOURCE_ROOT}/BenchMarking/MasterBenchmarkSource_Complete/targets/PL_5ohe__2__1.C_1.D__1.N_1.O/ligand.sdf	KeyError(rdkit.Chem.rdchem.BondType.DATIVE)

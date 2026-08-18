@@ -1,2 +1,0 @@
-SMILES
-CCN(CC)CC#CCOC(=O)[C@@](O)(c1ccccc1)C1CCCCC1

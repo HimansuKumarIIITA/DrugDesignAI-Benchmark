@@ -1,2 +1,0 @@
-SMILES
-Nc1ccn([C@@H]2CS[C@H](CO)O2)c(=O)n1

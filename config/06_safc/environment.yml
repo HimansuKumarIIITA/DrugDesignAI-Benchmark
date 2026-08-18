@@ -1,0 +1,23 @@
+name: safc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - ambertools
+  - biopython
+  - gromacs
+  - gmx_mmpbsa
+  - matplotlib
+  - numpy
+  - openbabel
+  - pandas
+  - pyyaml
+  - pytest
+  - rdkit
+  - scikit-learn
+  - scipy
+  - tqdm
+  - vina
+  - pip
+  - pip:
+      - torch

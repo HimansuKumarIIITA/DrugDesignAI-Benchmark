@@ -1,2 +1,0 @@
-SMILES
-CC(C)N(CC[C@@](C(N)=O)(c1ccccc1)c1ccccn1)C(C)C

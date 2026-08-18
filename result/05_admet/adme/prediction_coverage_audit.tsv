@@ -1,0 +1,2 @@
+master_valid_molecule_rows	master_unique_smiles	existing_raw_unique_smiles_recovered	unique_smiles_submitted_incrementally	final_complete_unique_smiles	final_complete_coverage_percent
+114426	112035	107017	5041	112035	100.0

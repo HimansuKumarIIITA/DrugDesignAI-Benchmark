@@ -1,0 +1,50 @@
+project:
+  name: braf_3skc_safc
+  target: BRAF
+  chembl_target: CHEMBL5145
+  benchmark_system: BRAF/3SKC
+  generation_structure: 3SKC
+  receptor_ensemble:
+  - 2FB8
+  - 1UWH
+  - 3SKC
+paths:
+  ligand_internal_csv: ../../../data/06_safc/model_development/labeled_data/braf_chembl5145_binary_labels.csv
+  ligand_pdbqt_dir: inputs/training_ligands_pdbqt
+  selected_receptor_manifest: ../../../data/06_safc/braf_application/receptor_ensemble/selected_receptors_with_boxes.csv
+  selected_model_dir: ../../../data/06_safc/model_development/model_artifacts/extra_trees/checkpoints
+  generated_candidate_csv: ../../../data/06_safc/braf_application/generated_candidates/input_manifest.csv
+dataset:
+  standard_types:
+  - IC50
+  assay_confidence_min: 8
+  label_source: retained_binary_label
+  label_column: label
+  label_semantics: source_provided_binary_class
+executables:
+  obabel: obabel
+  vina: vina
+  vina_gpu: vina_gpu
+docking:
+  backend: vina_gpu
+  box_mode: per_receptor
+  box_size_angstrom: 22
+  exhaustiveness: 8
+  num_modes: 3
+  vina_gpu:
+    thread: 4000
+    search_depth: 4
+    rilc_bfgs: 1
+    opencl_binary_path: .
+model_selection:
+  split_mode: scaffold
+  n_folds: 5
+  random_seed: 42
+  feature_aggregator: mean
+  feature_dimension: 128
+  sampling: repeated_pos_undersample
+  sampling_repeats: 15
+  sampling_target_ratio: 1.0
+  selected_transfer_head: extra_trees
+  extra_trees_estimators_per_repeat: 500
+  decision_threshold: 0.5

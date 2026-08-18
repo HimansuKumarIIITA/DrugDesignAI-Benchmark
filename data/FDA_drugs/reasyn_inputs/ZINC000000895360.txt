@@ -1,2 +1,0 @@
-SMILES
-O=C(O)[C@@H]1CCCN1

@@ -1,0 +1,16 @@
+{
+  "input_csv": "data/05_admet/adme/molecule_validity_cohort.csv.gz",
+  "predictions_csv": "data/05_admet/adme/unique_smiles_predictions.csv.gz",
+  "domain_columns": [
+    "absorption_pass",
+    "distribution_pass",
+    "metabolism_pass",
+    "excretion_pass"
+  ],
+  "binary_probability_threshold": 0.5,
+  "cyp_metabolism_pass": "no more than 1 of 5 major CYP inhibition flags",
+  "continuous_non_extreme_band": "pooled 5th-95th percentile; comparative only",
+  "soft_pass_rule": "at least 3 of 4 available domains",
+  "bbb_note": "BBB is displayed but excluded from universal soft-pass scoring",
+  "lipinski_rule_of_five": "RDKit descriptors: MW <= 500 Da, MolLogP <= 5, HBD <= 5, HBA <= 10; compliant when no more than one criterion is violated"
+}

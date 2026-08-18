@@ -1,2 +1,0 @@
-SMILES
-Cc1cc2c(s1)Nc1ccccc1N=C2N1CCN(C)CC1

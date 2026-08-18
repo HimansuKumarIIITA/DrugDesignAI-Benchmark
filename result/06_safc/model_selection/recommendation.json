@@ -1,0 +1,6 @@
+{
+  "baseline": "dnn",
+  "recommended_model": "extra_trees",
+  "change_main_model": true,
+  "reason": "Challenger has a positive paired-bootstrap ROC-AUC CI and no material PR-AUC loss."
+}

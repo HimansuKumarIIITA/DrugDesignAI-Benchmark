@@ -1,0 +1,12 @@
+biopython
+joblib
+matplotlib
+numpy
+pandas
+pyyaml
+pytest
+rdkit
+scikit-learn
+scipy
+torch
+tqdm

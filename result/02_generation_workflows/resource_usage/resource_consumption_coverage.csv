@@ -1,0 +1,13 @@
+Model,"Target completion, n/176 (%)","Available resource records, N","Runtime coverage, n/176 (%)","Throughput coverage, n/176 (%)","CPU-memory coverage, n/176 (%)","CPU-utilization coverage, n/176 (%)","GPU-memory coverage, n/176 (%)","GPU-utilization coverage, n/176 (%)","Power coverage, n/176 (%)","Energy coverage, n/176 (%)","Temperature coverage, n/176 (%)"
+Pocket2Mol,175/176 (99.4%),176,176/176 (100.0%),Not monitored,Not monitored,Not monitored,176/176 (100.0%),Not monitored,176/176 (100.0%),176/176 (100.0%),176/176 (100.0%)
+FlowMol,175/176 (99.4%),175,175/176 (99.4%),175/176 (99.4%),Not monitored,Not monitored,175/176 (99.4%),175/176 (99.4%),Not monitored,Not monitored,Not monitored
+MolJO,175/176 (99.4%),175,175/176 (99.4%),175/176 (99.4%),Not monitored,Not monitored,175/176 (99.4%),175/176 (99.4%),Not monitored,Not monitored,Not monitored
+TargetDiff,174/176 (98.9%),175,175/176 (99.4%),175/176 (99.4%),Not monitored,Not monitored,175/176 (99.4%),175/176 (99.4%),Not monitored,Not monitored,Not monitored
+PFM,173/176 (98.3%),175,174/176 (98.9%),174/176 (98.9%),Not monitored,Not monitored,174/176 (98.9%),174/176 (98.9%),Not monitored,Not monitored,Not monitored
+ShEPhERD,165/176 (93.8%),176,165/176 (93.8%),Not monitored,Not monitored,Not monitored,Not monitored,176/176 (100.0%),176/176 (100.0%),165/176 (93.8%),176/176 (100.0%)
+FLOWR,164/176 (93.2%),176,176/176 (100.0%),176/176 (100.0%),176/176 (100.0%),176/176 (100.0%),176/176 (100.0%),176/176 (100.0%),176/176 (100.0%),176/176 (100.0%),176/176 (100.0%)
+SynFormer,164/176 (93.2%),164,Not monitored,Not monitored,164/176 (93.2%),164/176 (93.2%),Not monitored,Not monitored,Not monitored,Not monitored,Not monitored
+PrexSyn,164/176 (93.2%),164,Not monitored,Not monitored,164/176 (93.2%),164/176 (93.2%),Not monitored,Not monitored,Not monitored,Not monitored,Not monitored
+DrugFlow,163/176 (92.6%),175,175/176 (99.4%),175/176 (99.4%),Not monitored,Not monitored,175/176 (99.4%),175/176 (99.4%),Not monitored,Not monitored,Not monitored
+ReaSyn,153/176 (86.9%),164,153/176 (86.9%),153/176 (86.9%),Not monitored,Not monitored,Not monitored,Not monitored,Not monitored,Not monitored,Not monitored
+REINVENT4,114/176 (64.8%),176,Not monitored,Not monitored,176/176 (100.0%),176/176 (100.0%),Not monitored,Not monitored,Not monitored,Not monitored,Not monitored

@@ -1,2 +1,0 @@
-SMILES
-O=P(O)(O)CP(=O)(O)O
