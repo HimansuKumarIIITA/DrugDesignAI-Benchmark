@@ -13,7 +13,7 @@ assessment, and state-aware functional prioritization.*
 
 ## Associated manuscript
 
-This repository accompanies the submitted manuscript **“Systematic
+This repository accompanies the bioRxiv preprint **“Systematic
 Benchmarking of AI-Based Molecular Generation Models for Structure-Based Drug
 Design.”** The study compares 12 molecular-generation and optimization methods
 across 176 curated protein-ligand systems. Its evaluation spans operational
@@ -30,11 +30,12 @@ molecular-dynamics-derived receptor ensembles, ensemble docking, and
 protein-ligand interaction graphs; its rankings are treated as complementary to
 docking, drug-likeness, and synthetic-accessibility scores.
 
-The authors report that the manuscript has been submitted to bioRxiv. Its DOI
-and public preprint link will be added after the corresponding metadata becomes
-available. The full manuscript is maintained outside this public repository and
-is not distributed here. See [Citation](#citation) for the author list,
-equal-contribution statement, affiliations, and correspondence information.
+Version 1 was posted on bioRxiv on 17 August 2026 and is available at
+[bioRxiv](https://www.biorxiv.org/content/10.64898/2026.08.14.744939v1)
+([doi:10.64898/2026.08.14.744939](https://doi.org/10.64898/2026.08.14.744939)).
+The full manuscript is linked rather than duplicated in this repository. See
+[Citation](#citation) for the author list, equal-contribution statement,
+affiliations, and correspondence information.
 
 ## Current contents
 
@@ -236,10 +237,16 @@ University, China
 
 *Correspondence: Xiaobo Zhou (`xiaobo.zhou@uth.tmc.edu`)*
 
+**Preprint:** Kumar H, Yang Z, Yu Y, Wen J, Kim P, Zhou X. (2026).
+*Systematic Benchmarking of AI-Based Molecular Generation Models for
+Structure-Based Drug Design.* bioRxiv.
+[doi:10.64898/2026.08.14.744939](https://doi.org/10.64898/2026.08.14.744939)
+([version 1](https://www.biorxiv.org/content/10.64898/2026.08.14.744939v1)).
+
 The study summary in this README was reconciled against the author manuscript
 dated 2026-08-14. The title, author order, equal-contribution statement,
 affiliations, and corresponding-author information were supplied by the
-manuscript authors. The preprint DOI, manuscript/supplement links, ORCIDs, and
-final publication citation remain intentionally unset rather than populated
-with placeholders. A validated `CITATION.cff` will be added after the bioRxiv
-metadata becomes public.
+manuscript authors. Public preprint metadata were verified against the DOI
+record on 2026-08-18. The available ORCID for Himansu Kumar is recorded in
+[`CITATION.cff`](CITATION.cff); identifiers not present in the public record
+remain unset. Journal-publication metadata will be added if and when available.

@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the associated preprint."
+title: "DrugDesignAI-Benchmark"
+type: software
+authors:
+  - family-names: "Kumar"
+    given-names: "Himansu"
+    orcid: "https://orcid.org/0000-0002-4335-4517"
+  - family-names: "Yang"
+    given-names: "Zhengxiao"
+  - family-names: "Yu"
+    given-names: "Yankai"
+  - family-names: "Wen"
+    given-names: "Jianguo"
+  - family-names: "Kim"
+    given-names: "Pora"
+  - family-names: "Zhou"
+    given-names: "Xiaobo"
+repository-code: "https://github.com/HimansuKumarIIITA/DrugDesignAI-Benchmark"
+url: "https://github.com/HimansuKumarIIITA/DrugDesignAI-Benchmark"
+license: "Apache-2.0"
+preferred-citation:
+  type: article
+  title: "Systematic Benchmarking of AI-Based Molecular Generation Models for Structure-Based Drug Design"
+  authors:
+    - family-names: "Kumar"
+      given-names: "Himansu"
+      orcid: "https://orcid.org/0000-0002-4335-4517"
+    - family-names: "Yang"
+      given-names: "Zhengxiao"
+    - family-names: "Yu"
+      given-names: "Yankai"
+    - family-names: "Wen"
+      given-names: "Jianguo"
+    - family-names: "Kim"
+      given-names: "Pora"
+    - family-names: "Zhou"
+      given-names: "Xiaobo"
+  journal: "bioRxiv"
+  year: 2026
+  month: 8
+  doi: "10.64898/2026.08.14.744939"
+  url: "https://www.biorxiv.org/content/10.64898/2026.08.14.744939v1"
