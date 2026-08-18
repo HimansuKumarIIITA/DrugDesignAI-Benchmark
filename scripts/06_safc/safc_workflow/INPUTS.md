@@ -38,6 +38,19 @@ to reproduce predictions from the retained feature matrix without redocking.
 A redocking run additionally requires Open Babel, the configured Vina backend,
 and the generated ligand PDBQTs/poses.
 
+From the repository root, replay the published 75-member ExtraTrees ensemble
+directly with:
+
+```bash
+python scripts/06_safc/braf_application/15_predict_generated_extra_trees.py \
+  --phase predict
+```
+
+The command reads the published molecule manifest and aggregate feature matrix
+by default and writes regenerated tables below
+`result/06_safc/braf_safc_scores/runtime/`. Use `--molecule-manifest` and
+`--aggregate-features` to replay another aligned artifact pair.
+
 ## MD/MMGBSA follow-up
 
 MM/GBSA or MM/PBSA requires a ligand parameterized and simulated in the same

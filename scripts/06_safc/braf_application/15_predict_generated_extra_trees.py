@@ -34,6 +34,12 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_INPUT = REPO_ROOT / "data/06_safc/braf_application/generated_candidates/input_manifest.csv"
 DEFAULT_OUTPUT = REPO_ROOT / "result/06_safc/braf_safc_scores/runtime"
 DEFAULT_MODELS = REPO_ROOT / "data/06_safc/model_development/model_artifacts/extra_trees/checkpoints"
+DEFAULT_PUBLISHED_MANIFEST = (
+    REPO_ROOT / "data/06_safc/braf_application/generated_candidates/molecule_manifest.csv"
+)
+DEFAULT_PUBLISHED_FEATURES = (
+    REPO_ROOT / "data/06_safc/braf_application/candidate_features/aggregated_mean.npz"
+)
 SELECTED_RECEPTORS = REPO_ROOT / "data/06_safc/braf_application/receptor_ensemble/receptor_selection_manifest.csv"
 STATE_MAP = REPO_ROOT / "config/06_safc/state_map.yaml"
 GRAPH_SCRIPT = Path(__file__).with_name("10_build_complex_graphs.py")
@@ -74,14 +80,51 @@ def _load_input(input_path: Path, limit: int | None = None) -> pd.DataFrame:
     if errors:
         raise RuntimeError(f"RDKit could not parse input rows: {errors[:20]}")
 
-    frame.insert(0, "source_row", np.arange(len(frame), dtype=int))
-    frame.insert(1, "molecule_uid", [
+    generated_uids = [
         f"mol_{i + 1:06d}_{hashlib.sha1(s.encode('utf-8')).hexdigest()[:10]}"
         for i, s in enumerate(canonical)
-    ])
+    ]
+    if "source_row" not in frame.columns:
+        frame.insert(0, "source_row", np.arange(len(frame), dtype=int))
+    if "molecule_uid" in frame.columns:
+        if frame["molecule_uid"].astype(str).tolist() != generated_uids:
+            raise RuntimeError("Existing molecule_uid values do not match canonical SMILES and row order")
+    else:
+        frame.insert(1, "molecule_uid", generated_uids)
     frame["canonical_smiles"] = canonical
     frame["inchi_key"] = inchikeys
     return frame
+
+
+def _resolve_prediction_inputs(
+    output_dir: Path,
+    molecule_manifest: Path | None,
+    aggregate_features: Path | None,
+) -> tuple[Path, Path]:
+    runtime_manifest = output_dir / "molecule_manifest.csv"
+    runtime_features = output_dir / "features" / "aggregated_mean.npz"
+    manifest_path = molecule_manifest or (
+        runtime_manifest if runtime_manifest.is_file() else DEFAULT_PUBLISHED_MANIFEST
+    )
+    aggregate_path = aggregate_features or (
+        runtime_features if runtime_features.is_file() else DEFAULT_PUBLISHED_FEATURES
+    )
+    return manifest_path, aggregate_path
+
+
+def _load_prediction_manifest(path: Path, limit: int | None = None) -> pd.DataFrame:
+    if not path.is_file():
+        raise FileNotFoundError(f"Prediction manifest not found: {path}")
+    frame = pd.read_csv(path)
+    required = {"source_row", "molecule_uid", "tool", "identifier"}
+    missing = required - set(frame.columns)
+    if missing:
+        raise RuntimeError(f"Prediction manifest is missing columns: {sorted(missing)}")
+    if frame["molecule_uid"].astype(str).duplicated().any():
+        raise RuntimeError(f"Prediction manifest contains duplicate molecule_uid values: {path}")
+    if limit is not None:
+        frame = frame.iloc[:limit].copy()
+    return frame.reset_index(drop=True)
 
 
 def _load_receptors(limit: int | None = None) -> list[dict]:
@@ -656,6 +699,16 @@ def main() -> None:
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--model-dir", type=Path, default=DEFAULT_MODELS)
+    parser.add_argument(
+        "--molecule-manifest",
+        type=Path,
+        help="Prepared molecule manifest for --phase predict (defaults to runtime, then published data)",
+    )
+    parser.add_argument(
+        "--aggregate-features",
+        type=Path,
+        help="Aggregated feature NPZ for --phase predict (defaults to runtime, then published data)",
+    )
     parser.add_argument("--phase", choices=["all", "prepare", "dock", "features", "predict"], default="all")
     parser.add_argument("--limit", type=int, default=None, help="Limit molecules for a smoke test")
     parser.add_argument("--receptor-limit", type=int, default=None, help="Limit receptors for a smoke test")
@@ -678,6 +731,20 @@ def main() -> None:
         parser.error("worker and shard counts must be positive")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    if args.phase == "predict":
+        manifest_path, aggregate_path = _resolve_prediction_inputs(
+            args.output_dir, args.molecule_manifest, args.aggregate_features
+        )
+        molecules = _load_prediction_manifest(manifest_path, args.limit)
+        print(f"[input] {len(molecules)} molecules from {molecules['tool'].nunique()} tools")
+        print(f"[replay] Manifest: {manifest_path}")
+        print(f"[replay] Features: {aggregate_path}")
+        if not aggregate_path.is_file():
+            raise FileNotFoundError(f"Aggregated features not found: {aggregate_path}")
+        combined_path = predict(molecules, aggregate_path, args.model_dir, args.output_dir)
+        print(f"[done] Predictions: {combined_path}")
+        return
+
     molecules = _load_input(args.input, args.limit)
     receptors = _load_receptors(args.receptor_limit)
     molecules.to_csv(args.output_dir / "input_manifest.csv", index=False)
