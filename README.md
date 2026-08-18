@@ -5,6 +5,37 @@ for a benchmark of 12 molecular-generation workflows. The local release
 contains 176 benchmark targets, a standardized 97-target molecule release, and
 a BRAF/3SKC SAFC case study with its 2FB8, 1UWH, and 3SKC receptor ensemble.
 
+![Overview of the molecular-generation benchmarking framework](figure/main/Figure_1_Benchmarking_Overview.png)
+
+*Figure 1. Overview of the benchmark, from target and model selection through
+molecule generation, molecular-property and docking evaluation, ADMET
+assessment, and state-aware functional prioritization.*
+
+## Associated manuscript
+
+This repository accompanies the submitted manuscript **“Systematic
+Benchmarking of AI-Based Molecular Generation Models for Structure-Based Drug
+Design.”** The study compares 12 molecular-generation and optimization methods
+across 176 curated protein-ligand systems. Its evaluation spans operational
+robustness, chemical validity and uniqueness, molecular and scaffold diversity,
+drug-likeness, synthetic accessibility, docking, physicochemical and ADMET
+properties, and computational resource requirements.
+
+The manuscript reports architecture-dependent trade-offs rather than a single
+universally best method. Receptor-conditioned, flow-based,
+reference-conditioned, and synthesis-aware approaches show different strengths,
+supporting hybrid, stage-specific model selection. The BRAF case study extends
+the benchmark with a state-aware functional classifier (SAFC) that combines
+molecular-dynamics-derived receptor ensembles, ensemble docking, and
+protein-ligand interaction graphs; its rankings are treated as complementary to
+docking, drug-likeness, and synthetic-accessibility scores.
+
+The authors report that the manuscript has been submitted to bioRxiv. Its DOI
+and public preprint link will be added after the corresponding metadata becomes
+available. The full manuscript is maintained outside this public repository and
+is not distributed here. See [Citation](#citation) for the author list,
+equal-contribution statement, affiliations, and correspondence information.
+
 ## Current contents
 
 - 176 protein-ligand systems: 61 AlignDockBench, 40 PoseBusters, and 75 PLINDER targets.
@@ -205,10 +236,10 @@ University, China
 
 *Correspondence: Xiaobo Zhou (`xiaobo.zhou@uth.tmc.edu`)*
 
-The title, author order, equal-contribution statement, affiliations, and
-corresponding-author information were supplied by the manuscript authors on
-2026-08-18. The manuscript has been submitted to bioRxiv, but its public record
-is not yet available. The preprint DOI, manuscript/supplement links, ORCIDs,
-and final publication citation remain intentionally unset rather than
-populated with placeholders. A validated `CITATION.cff` will be added after
-the bioRxiv metadata becomes public.
+The study summary in this README was reconciled against the author manuscript
+dated 2026-08-14. The title, author order, equal-contribution statement,
+affiliations, and corresponding-author information were supplied by the
+manuscript authors. The preprint DOI, manuscript/supplement links, ORCIDs, and
+final publication citation remain intentionally unset rather than populated
+with placeholders. A validated `CITATION.cff` will be added after the bioRxiv
+metadata becomes public.
