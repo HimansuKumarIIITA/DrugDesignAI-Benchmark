@@ -35,6 +35,29 @@ Exact audit-time commits and evidence are recorded in
 [`doc/workflow_versions_and_repositories.tsv`](doc/workflow_versions_and_repositories.tsv).
 They are discoverability snapshots, not asserted paper-run revisions.
 
+## Optional SAFC-EquiScore-TL backend
+
+- [EquiScore](https://github.com/Intelligent-Drug-Discovery-Lab/EquiScore) is
+  fetched at runtime at commit
+  `8b2a9289cf7d181fa49de6ac6712260e8c500c4a`. Its repository license is MIT,
+  Copyright (c) 2021 CAODH. The two official weight files are hash-pinned in
+  `config/06_safc/equiscore_tl.yaml`. Neither source nor weights are relicensed
+  by this repository.
+- The checkpoint-associated environment is traced to commit
+  `15a13585cb650c2d0288e4e51fb100a5076b5f8c` of the public
+  [TeletcheaLab/CADD-EquiScore fork](https://github.com/TeletcheaLab/CADD-EquiScore).
+  Its two weight hashes match the pinned files and it specifies
+  [ProLIF](https://github.com/chemosim-lab/ProLIF) 1.0.0. Bootstrap verifies
+  the revision-addressed environment and both weights. ProLIF is Apache
+  License 2.0. The dependency is installed externally and is not vendored or
+  relicensed here.
+- The transfer-head design and preprocessing order follow the method lineage
+  visible in [Dynamic-GLEP](https://github.com/orange2350/Dynamic-GLEP) at
+  audited commit `925705db39a1c4ed9513c28d2c6e5d50a2987266`. No repository-level
+  license file was detected at that revision, so no Dynamic-GLEP source code
+  is copied here. The adapter and head are independently implemented project
+  code; the citation is methodological provenance, not a license grant.
+
 ## Data and scientific assets
 
 - Benchmark target archives contain source structures and annotations from

@@ -175,10 +175,20 @@ provenance, qualifications, and paths are in the
 [BRAF case-study report](doc/safc_braf_case_study.md) and
 [SAFC scope audit](doc/safc_status_and_scope.md).
 
+The retained scores use the historical engineered-feature ExtraTrees backend;
+they are not EquiScore embeddings. A separate, true
+[SAFC-EquiScore-TL backend](scripts/06_safc/equiscore_tl/README.md) now pins and
+executes the official EquiScore graph encoder without overwriting the retained
+path. Its CV metrics and 1,117 candidate scores are explicitly pending
+recomputation because the 128,500 training poses were not retained. The two
+backend identities and result-status rules are summarized in
+[SAFC backend identities](doc/safc_backends.md).
+
 Original MD trajectories, the 550 unselected candidate receptor structures, training
 ligand PDBQTs, raw docking poses, and 46 GB of serialized training graphs are
-not tracked. A 61.4 GB complete training bundle remains external with a
-recorded SHA-256. No BRAF MM/GBSA result was found. Future MM/GBSA values are
+not tracked. A 61.4 GB legacy retained bundle remains external with a recorded
+SHA-256, but it is incomplete for EquiScore-TL because it lacks the 128,500
+training poses. No BRAF MM/GBSA result was found. Future MM/GBSA values are
 exploratory trajectory-based interaction-energy estimates, not proof of stable
 binding.
 

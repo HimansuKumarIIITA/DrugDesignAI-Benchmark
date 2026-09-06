@@ -2,7 +2,11 @@
 """
 11_train_equiscore_tl.py
 ------------------------
-Train the Dynamic-GLEP-inspired EquiScore transfer-learning DNN.
+Train the historical engineered-feature DNN (legacy filename).
+
+Despite this file's retained name, its 128-D inputs are handcrafted arrays;
+it does not execute the official EquiScore graph encoder. Use the isolated
+``../equiscore_tl/`` backend for true SAFC-EquiScore-TL.
 
 Architecture (matching Dynamic-GLEP DNN):
   128 → 64 → 32 → 1 (Sigmoid)

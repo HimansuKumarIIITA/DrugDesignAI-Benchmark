@@ -159,14 +159,14 @@ def build_roc_figure(fig_path: Path) -> None:
     fpr, tpr, _ = roc_curve(y_true, y_pred)
     auc = roc_auc_score(y_true, y_pred)
     plt.step(fpr, tpr, where="post", lw=2, color="#4C84B8",
-             label=f"EquiScore TL OOF CV (AUC = {auc:.2f})")
+             label=f"Historical engineered-feature DNN OOF CV (AUC = {auc:.2f})")
 
     plt.plot([0, 1], [0, 1], "--", color="gray", lw=1)
     plt.xlim(0.0, 1.0)
     plt.ylim(0.0, 1.02)
     plt.xlabel("False Positive Rate")
     plt.ylabel("True Positive Rate")
-    plt.title("Internal OOF ROC (ZAK, threshold = 7.0)")
+    plt.title("Historical BRAF internal OOF ROC (threshold = 7.0)")
     plt.legend(loc="lower right", framealpha=0.9)
     plt.tight_layout()
     plt.savefig(fig_path, dpi=200)

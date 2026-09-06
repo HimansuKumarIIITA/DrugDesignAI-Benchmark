@@ -30,7 +30,7 @@ The repository publishes the 600-row selection record and all 50 selected
 PDB/PDBQT pairs. Original MD systems, trajectories, and 550 unselected
 candidate structures are not present.
 
-## Features and transfer head
+## Retained engineered-feature backend
 
 Every ligand was docked against all 50 selected receptors. The feature builder
 produced the retained 128-dimensional representation and mean aggregation was
@@ -41,6 +41,19 @@ folds and 15 repeated positive-undersampling fits per fold.
 ExtraTrees, with 500 trees in each repeated fit, was selected. The deployed
 artifact contains 75 estimators: 5 folds x 15 repeats. The fixed decision
 threshold is 0.5.
+
+These retained 128-dimensional arrays were produced by the project feature
+builder; they are not official EquiScore graph embeddings. Their scores and
+figures are preserved under backend ID `engineered_extra_trees_v1`.
+
+## Parallel EquiScore-TL backend
+
+The independent `../equiscore_tl/` path executes a pinned official EquiScore
+graph encoder, captures its ligand-pooled 128-dimensional representation,
+freezes that backbone, and trains a separate BRAF DNN head. It writes
+`safc_equiscore_tl_score` and never replaces the retained ExtraTrees column.
+The implementation postdates bioRxiv v1; its numerical results remain pending
+until the missing training poses are regenerated and the full workflow is run.
 
 ## Generated molecules
 

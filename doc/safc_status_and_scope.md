@@ -41,6 +41,29 @@ The DNN record used a different fold design. Its direct numerical comparison
 with the scaffold-CV classical heads is therefore informative but not strictly
 matched.
 
+These metrics belong to backend `engineered_extra_trees_v1`. The retained
+128-D features are engineered arrays and must not be described as outputs of
+the official EquiScore encoder.
+
+## True EquiScore-TL parallel implementation
+
+Backend `equiscore_tl_v1` is now implemented separately under
+`scripts/06_safc/equiscore_tl/`. It verifies a pinned official EquiScore
+checkout and checkpoint, constructs the upstream graph representation,
+extracts the ligand-pooled 128-D embedding, freezes the encoder, and trains a
+distinct `128 -> 64 -> 32 -> 1` BRAF head. It consumes only the source-provided
+binary `label`; `label_threshold` is null.
+
+This backend is currently `smoke_validated`. Both official checkpoint profiles
+completed an upstream-sample graph/model forward pass, and one retained BRAF
+candidate completed all 50 conformations through preparation, official 128-D
+embedding extraction, and aggregation. It has no published CV metric,
+candidate score, ranking, or figure. It was added after bioRxiv v1. Full
+recomputation requires redocking the 2,570 labeled ligands against the 50
+receptors because the 128,500 training pose files were not retained. The
+complete 55,850-pose candidate runtime is available externally, but candidate
+scores cannot be produced until the target head is trained.
+
 ## Canonical configuration decision
 
 The canonical `config/06_safc/config.yaml` consumes the retained binary `label`
@@ -63,7 +86,8 @@ The following remain external:
 
 - original three-state MD systems and trajectories;
 - 550 unselected candidate receptor files;
-- 2,570 training ligand PDBQTs and raw docking poses/logs;
+- 2,570 training ligand structures and 128,500 raw docking poses, which must be
+  regenerated for the true EquiScore-TL path;
 - 128,500 serialized training graph objects, approximately 46 GB;
 - generated-candidate raw docking poses/tasks/logs;
 - DNN checkpoint bundle;

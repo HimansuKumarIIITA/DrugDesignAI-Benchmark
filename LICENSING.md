@@ -23,19 +23,21 @@ embed third-party material subject to different terms.
 
 SPDX identifier: `CC-BY-4.0`.
 
-Preferred interim attribution, until the public manuscript citation is
-available:
+Preferred attribution for the public bioRxiv v1 manuscript:
 
 > Himansu Kumar, Zhengxiao Yang, Yankai Yu, Jianguo Wen, Pora Kim, and Xiaobo
 > Zhou, *Systematic Benchmarking of AI-Based Molecular Generation Models for
-> Structure-Based Drug Design*, DrugDesignAI-Benchmark repository
-> release/version used, licensed under CC BY 4.0.
+> Structure-Based Drug Design*, bioRxiv (2026),
+> doi:10.64898/2026.08.14.744939, together with the DrugDesignAI-Benchmark
+> repository release/version used.
 
 Himansu Kumar and Zhengxiao Yang contributed equally and share first
 authorship.
 
-When the bioRxiv record becomes public, use the citation metadata subsequently
-added to the repository. CC BY 4.0 also requires users to identify changes and
+See the [bioRxiv record](https://www.biorxiv.org/content/10.64898/2026.08.14.744939v1).
+The repository's CC BY 4.0 grant does not relicense the bioRxiv manuscript;
+the preprint remains governed by the terms displayed on its bioRxiv record.
+For repository material that is CC BY 4.0, users must identify changes and
 link to the license.
 
 ## Third-party and mixed-origin material

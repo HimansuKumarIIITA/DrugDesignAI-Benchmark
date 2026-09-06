@@ -53,3 +53,6 @@ nohup.out
 # SAFC recomputation runtime
 result/06_safc/braf_safc_scores/runtime/
 result/06_safc/braf_safc_scores/dnn_reference_runtime/
+data/06_safc/equiscore_tl_runtime/
+result/06_safc/equiscore_tl_runtime/
+.third_party/

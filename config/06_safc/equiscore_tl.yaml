@@ -1,0 +1,238 @@
+schema_version: 1
+backend:
+  id: equiscore_tl_v1
+  display_name: SAFC-EquiScore-TL
+  status: smoke_validated
+  historical_backend_id: engineered_extra_trees_v1
+  score_column: safc_equiscore_tl_score
+  frozen_backbone: true
+  implementation_note: official-model and one-ligand ensemble smoke validated after bioRxiv v1; full results must be recomputed
+
+upstream:
+  repository: https://github.com/Intelligent-Drug-Discovery-Lab/EquiScore.git
+  revision: 8b2a9289cf7d181fa49de6ac6712260e8c500c4a
+  checkout_dir: .third_party/EquiScore
+  license: MIT
+  copyright: Copyright (c) 2021 CAODH
+  checkpoint_environment:
+    repository: https://github.com/TeletcheaLab/CADD-EquiScore.git
+    revision: 15a13585cb650c2d0288e4e51fb100a5076b5f8c
+    path: environment.yaml
+    sha256: b2fa97a75f8b82b555e9da2a7d9555a4df7892ffae5d3b15ed89c3694e81a507
+    prolif: "1.0.0"
+    evidence: exact_checkpoint_sha256_pair
+    checkpoints:
+      leadopt:
+        path: workdir/official_weight/save_best_f1_model_LeadOpt.pt
+        sha256: c6b16a457917c33fc1be963108aac93b548f1f78f8c3be534c2f3e04dbd328ba
+      screen:
+        path: workdir/official_weight/save_best_f1_model_screen.pt
+        sha256: d4367bb73686b2363e238abb778fab55e2924458ec1ced561072bd82f711695d
+  checkpoint_profile: leadopt
+  checkpoints:
+    leadopt:
+      path: workdir/official_weight/save_model_LeadOpt.pt
+      sha256: c6b16a457917c33fc1be963108aac93b548f1f78f8c3be534c2f3e04dbd328ba
+      role: Dynamic-GLEP-lineage 128-D representation
+    screen:
+      path: workdir/official_weight/save_model_screen.pt
+      sha256: d4367bb73686b2363e238abb778fab55e2924458ec1ced561072bd82f711695d
+      role: official virtual-screening model
+
+inputs:
+  receptor_ensemble: data/06_safc/braf_application/receptor_ensemble/selected_receptors_with_boxes.csv
+  training_complex_manifest: data/06_safc/equiscore_tl_runtime/manifests/training_complexes.csv
+  candidate_complex_manifest: data/06_safc/equiscore_tl_runtime/manifests/candidate_complexes.csv
+  training_docking_records: data/06_safc/model_development/docking_records/braf_3state_vina_scores.csv.gz
+  labels: data/06_safc/model_development/labeled_data/braf_chembl5145_binary_labels.csv
+  candidate_metadata: data/06_safc/braf_application/generated_candidates/input_manifest.csv
+  candidate_pose_pattern: "{state_arm}/{ligand_id}__{receptor_id}.pdbqt"
+  label_id_column: inchikey
+  label_column: label
+  label_source: retained_binary_label
+  label_threshold: null
+  expected_receptors_per_ligand: 50
+
+preprocessing:
+  pocket_cutoff_angstrom: 8.0
+  pose_topology_source: canonical_smiles
+  require_identity_check: true
+  ifp_error_policy: fail
+  zero_ifp_policy: allow_and_record
+  allow_partial: false
+
+encoder:
+  representation: ligand_masked_weight_and_sum
+  embedding_dimension: 128
+  n_graph_layer: 2
+  geometric_cutoff_angstrom: 5.5
+  n_FC_layer: 4
+  d_FC_layer: 256
+  n_in_feature: 128
+  n_out_feature: 128
+  ffn_size: 280
+  dropout_rate: 0.1
+  attention_dropout_rate: 0.1
+  head_size: 8
+  pos_enc_dim: 16
+  edge_dim: 64
+  layer_norm: true
+  graph_norm: true
+  residual: true
+  edge_bias: true
+  rel_3d_pos_bias: true
+  in_degree_bias: true
+  virtual_aromatic_atom: true
+  fingerprintEdge: true
+  FP: true
+  rel_pos_bias: false
+  lap_pos_enc: false
+  pred_mode: ligand
+
+aggregation:
+  method: mean_all_conformations
+  require_complete_ensemble: true
+
+transfer_head:
+  architecture: [128, 64, 32, 1]
+  loss: binary_cross_entropy_with_logits
+  optimizer: Adam
+  learning_rate: 0.001
+  epochs: 25
+  batch_size: 64
+  folds: 5
+  repeats: 5
+  split: bemis_murcko_scaffold
+  scaler: minmax_over_training_complexes_fold_only
+  seed: 42
+  decision_threshold: 0.5
+
+smoke_reference:
+  absolute_tolerance: 0.00001
+  relative_tolerance: 0.00001
+  ligand_atoms: 20
+  ligand_explicit_hydrogens: 0
+  pocket_atoms: 390
+  pocket_explicit_hydrogens: 0
+  graph_nodes: 414
+  graph_edges: 1308
+  full_graph_nodes: 414
+  full_graph_edges: 10792
+  ifp_interaction_count: 16
+  ifp_unique_atom_pair_count: 16
+  runtime_versions:
+    python: "3.10.21"
+    biopython: "1.88"
+    dgl: "1.1.3"
+    mdanalysis: "2.9.0"
+    numpy: "1.26.4"
+    pandas: "2.3.3"
+    prolif: "1.0.0"
+    rdkit: "2026.3.6"
+    scikit_learn: "1.7.2"
+    scipy: "1.15.2"
+    torch: "2.1.2"
+  profiles:
+    leadopt:
+      official_probability: 0.370065301656723
+      embedding_mean: -0.1152551919221878
+      embedding_std: 1.6682324409484863
+      embedding_l2: 18.918886184692383
+      embedding_values:
+        [-0.4739012122154236, -1.2881280183792114, -2.4109041690826416,
+         1.1492419242858887, 0.36412715911865234, 0.5599038600921631,
+         1.517090082168579, 0.8822289109230042, -1.5744751691818237,
+         -2.3732402324676514, 3.430867910385132, -0.5095381736755371,
+         -1.0076857805252075, 0.1657896488904953, -1.1053439378738403,
+         -1.3477202653884888, -0.3929372727870941, -0.4664662182331085,
+         -3.8054394721984863, 1.8721369504928589, 1.1974294185638428,
+         -0.5494723916053772, -2.0210728645324707, 0.2746230959892273,
+         -2.1783337593078613, 1.57671058177948, 1.330939531326294,
+         -1.3622078895568848, 1.3731859922409058, 1.2228606939315796,
+         2.0052428245544434, -3.1418251991271973, 1.0966519117355347,
+         0.12050257623195648, 0.1679406762123108, 1.2842189073562622,
+         -1.9652796983718872, 0.03720239922404289, -1.0346171855926514,
+         -0.2703578472137451, 0.013953879475593567, -1.8052747249603271,
+         1.7879549264907837, 2.8372647762298584, 0.22270488739013672,
+         1.0055880546569824, 1.3126490116119385, -0.31738221645355225,
+         -0.6210917234420776, 0.6327149868011475, -0.6984570026397705,
+         -2.065772533416748, -1.4417724609375, -0.22649915516376495,
+         0.5491372346878052, -0.28237393498420715, 0.8579134941101074,
+         0.0335489884018898, 1.8122071027755737, 0.2584262788295746,
+         -0.3957050144672394, -1.0663169622421265, -0.6402835845947266,
+         -2.4690752029418945, -2.6614041328430176, 1.509793996810913,
+         -2.145155668258667, 0.7330811023712158, -1.7323377132415771,
+         3.598686933517456, -1.9767720699310303, -1.589229941368103,
+         0.6614139080047607, 1.0217530727386475, 5.174516677856445,
+         -1.394863486289978, -0.911652147769928, 1.7583588361740112,
+         1.4563859701156616, -1.4088108539581299, -1.6308952569961548,
+         -0.7352809906005859, 3.009526491165161, 1.438754916191101,
+         0.24290452897548676, -1.8252549171447754, 0.7220504283905029,
+         0.5677409768104553, -1.3026115894317627, 0.017108161002397537,
+         -2.0028908252716064, -0.865291178226471, -0.15764755010604858,
+         -3.7628328800201416, 2.156268358230591, -4.2512688636779785,
+         1.9792364835739136, 0.3178598880767822, -1.4732099771499634,
+         -0.4568207263946533, -0.5933122038841248, -3.0596280097961426,
+         0.46850258111953735, -1.3507126569747925, 0.8704293966293335,
+         -1.1258275508880615, 0.4359631836414337, 0.983587920665741,
+         0.21459782123565674, -0.21071313321590424, -0.6317368149757385,
+         -0.29739850759506226, 2.650134325027466, 0.6641644239425659,
+         2.626000165939331, 0.49927595257759094, -2.7915725708007812,
+         -0.0854993611574173, -3.417130708694458, 0.8422467112541199,
+         0.12632492184638977, 4.098268032073975, -1.3921504020690918,
+         0.2876613736152649, -1.8825191259384155, -1.2293484210968018,
+         0.4330084025859833, 2.3894991874694824]
+    screen:
+      official_probability: 0.16990751028060913
+      embedding_mean: -0.4321681261062622
+      embedding_std: 2.571227788925171
+      embedding_l2: 29.4981632232666
+      embedding_values:
+        [-1.7966026067733765, 1.1307897567749023, -5.319672107696533,
+         3.781980514526367, 1.188048243522644, -0.8487755656242371,
+         -0.12386764585971832, -3.07226824760437, -3.9129483699798584,
+         -2.076659917831421, -0.011917702853679657, -3.5772430896759033,
+         2.1846985816955566, -0.23328301310539246, 2.493673801422119,
+         0.7423484325408936, 1.6081565618515015, -0.04332743585109711,
+         -3.3384153842926025, -1.2021024227142334, 0.9295142889022827,
+         -1.1048593521118164, -2.989173412322998, -1.3163703680038452,
+         -3.213696241378784, 2.4272282123565674, -1.3487439155578613,
+         1.2588201761245728, 2.7043261528015137, -1.9121116399765015,
+         1.1234383583068848, -0.12613970041275024, -1.4230848550796509,
+         4.278529167175293, -1.023160696029663, 0.9033670425415039,
+         -2.5149953365325928, 0.9764493703842163, -5.176557540893555,
+         1.8821393251419067, 0.7468996047973633, -2.9138576984405518,
+         0.3948213756084442, 5.986123561859131, -4.288832187652588,
+         -1.7618452310562134, 2.3206636905670166, 1.055644154548645,
+         -0.5809729695320129, -2.8141560554504395, -2.2752087116241455,
+         -0.9667575359344482, -4.136118412017822, -3.8698654174804688,
+         -1.0458616018295288, 1.5111676454544067, 1.3495945930480957,
+         -5.644593715667725, -0.3451838195323944, -1.1424599885940552,
+         -3.2079758644104004, -0.7656497955322266, -0.07798108458518982,
+         0.3899015188217163, -2.866082191467285, 0.33607491850852966,
+         -2.037917137145996, -4.4100751876831055, 0.09216495603322983,
+         3.3799641132354736, 2.173020839691162, -3.32211971282959,
+         -2.0722782611846924, 0.4082731604576111, 1.8826510906219482,
+         2.873936891555786, -4.306026935577393, 2.504833698272705,
+         2.7607879638671875, -4.607065200805664, 3.34932804107666,
+         -2.3643195629119873, 3.2306275367736816, 1.419069766998291,
+         -0.8954674005508423, -2.4897587299346924, 6.11937952041626,
+         -0.2799379825592041, -0.392841637134552, 2.0009965896606445,
+         -4.469322681427002, 0.8686105012893677, -3.2711703777313232,
+         -0.8179610967636108, 3.0632376670837402, -4.226341247558594,
+         -0.19566145539283752, 2.013894557952881, -2.758960485458374,
+         2.3195154666900635, -3.1845295429229736, -4.358344078063965,
+         -1.3845171928405762, -2.1086201667785645, 0.9500890970230103,
+         1.3422656059265137, 2.928218364715576, -1.3813164234161377,
+         -4.131361961364746, 3.007807970046997, -2.0303475856781006,
+         -0.2267788052558899, 2.8833279609680176, -1.8413965702056885,
+         5.680999755859375, 1.1949526071548462, -5.800499439239502,
+         1.5380420684814453, -0.25415512919425964, -1.6313856840133667,
+         1.0383143424987793, 1.9539992809295654, -1.443975806236267,
+         1.670501708984375, -0.8461799621582031, -0.2415635883808136,
+         -4.53867769241333, 1.059522032737732]
+
+runtime:
+  device: cpu
+  data_dir: data/06_safc/equiscore_tl_runtime
+  result_dir: result/06_safc/equiscore_tl_runtime

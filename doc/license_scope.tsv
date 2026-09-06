@@ -5,6 +5,9 @@ README.md; LICENSING.md; original doc/**	CC-BY-4.0	Applies to original documenta
 original figure/**	CC-BY-4.0	Applies where the project holds rights; source images or third-party components retain their original terms.
 original result/** tables and analysis outputs	CC-BY-4.0	Applies to project-created copyright/database contributions and only where redistribution is authorized.
 data/06_safc/model_development/model_artifacts/extra_trees/checkpoints/**	CC-BY-4.0	Project-trained selected model artifacts; loading serialized files requires a trusted compatible environment.
+scripts/06_safc/equiscore_tl/**; config/06_safc/equiscore_tl.yaml	Apache-2.0	Original adapter, transfer-head, validation, and orchestration code; fetched upstream EquiScore files are excluded.
+.third_party/EquiScore/**	MIT / upstream terms	Ignored runtime checkout at pinned upstream revision; Copyright (c) 2021 CAODH; not covered by project Apache-2.0 or CC-BY-4.0.
+data/06_safc/equiscore_tl_runtime/**; result/06_safc/equiscore_tl_runtime/**	mixed / artifact-specific	Ignored recomputation runtime; official frozen weights remain MIT, source structures and labels retain source terms, and independently trained BRAF heads/results follow the applicable project and source notices.
 data/01_benchmark_dataset/source_datasets/archives/**	third-party source terms	Underlying AlignDockBench, PoseBusters, PLINDER, PDB-linked, and related source material is not relicensed.
 data/02_generation_workflows/** raw/native upstream outputs	third-party or mixed	Repository manifests and original annotations may be CC-BY-4.0; underlying workflow outputs and dependencies retain applicable source terms.
 data/03_smiles_standardization_and_measurements/**	mixed	Project standardization/index contributions may be CC-BY-4.0; source generated molecules retain applicable upstream terms.
