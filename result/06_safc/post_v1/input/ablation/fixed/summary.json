@@ -1,0 +1,84 @@
+{
+  "definition": "mixed minus state_3skc. Mean of metrics, not metric of mean across ensembles.",
+  "diagonal_max_abs_oof_error": 0.0,
+  "head": {
+    "architecture": [
+      128,
+      64,
+      32,
+      1
+    ],
+    "batch_size": 64,
+    "decision_threshold": 0.5,
+    "epochs": 25,
+    "folds": 5,
+    "learning_rate": 0.001,
+    "loss": "binary_cross_entropy_with_logits",
+    "optimizer": "Adam",
+    "repeats": 5,
+    "scaler": "minmax_over_training_complexes_fold_only",
+    "seed": 42,
+    "split": "bemis_murcko_scaffold"
+  },
+  "metric_summary_across_draw_repeat_pairs": {
+    "delta_average_precision": 0.0004767701385517054,
+    "delta_balanced_accuracy": 0.004135551564420093,
+    "delta_roc_auc": 0.0037141093203516195,
+    "mixed_average_precision": 0.9815831979146646,
+    "mixed_balanced_accuracy": 0.6506135386142357,
+    "mixed_roc_auc": 0.8853974560449948,
+    "state_average_precision": 0.981106427776113,
+    "state_balanced_accuracy": 0.6464779870498156,
+    "state_roc_auc": 0.8816833467246432
+  },
+  "metric_summary_across_fixed_ensembles": {
+    "delta_average_precision": 0.00037298961050726833,
+    "delta_balanced_accuracy": 0.003784620474525058,
+    "delta_roc_auc": 0.0034017865582758543,
+    "mixed_average_precision": 0.9828375835190364,
+    "mixed_balanced_accuracy": 0.6486840084128935,
+    "mixed_roc_auc": 0.8915927190660744,
+    "state_average_precision": 0.9824645939085291,
+    "state_balanced_accuracy": 0.6448993879383684,
+    "state_roc_auc": 0.8881909325077985
+  },
+  "n_draws": 5,
+  "n_fits": 125,
+  "n_ligands": 2570,
+  "n_repeats": 5,
+  "output_sha256": {
+    "contrasts.csv": "7a5ff89780893c3b6ed398b2cf1fa603e82cfe41809f971f8b71c6bbf75541a6",
+    "frames.csv": "12cea835f1b76f987f96bbf991fd5c63091d24d49541c181f5383b185503b7e1",
+    "oof.csv": "cf07e81351bd26b6d37bfa45790426f3356ee201d9da52f4857c41244c171f4d"
+  },
+  "runtime": {
+    "biopython": "1.88",
+    "dgl": "1.1.3",
+    "mdanalysis": "2.9.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "prolif": "1.0.0",
+    "python": "3.10.21",
+    "rdkit": "2026.3.6",
+    "scikit_learn": "1.7.2",
+    "scipy": "1.15.2",
+    "torch": "2.1.2"
+  },
+  "source_output_sha256": {
+    "contrasts.csv": "09e291d46ad4db0345b27c77926d7438cfa7f11e9de430e5e0b920a6e0ebb895",
+    "frames.csv": "b5780e71a8a636ef1fdb990feeba10a4c418bed26015bc64787dec3432213b34",
+    "oof.csv": "adfb793bbbaac68f6b3b3355b064451f0866166e472d2a63f40611b511e9cf07",
+    "paired_repeats.csv": "f5e2e468c9ba1588963ab1eeb551391cb65c252cff12cb3f21b7477b0b7f3318",
+    "repeats.csv": "5569a901ede0ab5f0b1bdf3101b197f33b1117513d0125e8d0927ca5d48ddbc3"
+  },
+  "source_sha256": {
+    "ablation/fit.py": "72758e628eb8e6ffa52dee9b2c71e3663e80770aed9f83223f158b4d7b3e673d",
+    "ablation/fixed_frames.py": "3512bb4fd19e63cf2473789ac5d44e37d6141cde947a533f6273960280035bd9",
+    "ablation/results/frames.csv": "e7c7db218115921f4321a5515ae7e2a0edd65e3e9c7d1089ef07be99881b2cae",
+    "ablation/results/oof.csv": "2ef8b539efd85458fe9d96acdfeb6382731cb90b1eee3c0a9b7ced0fe8e7d1ce",
+    "ablation/results/repeats.csv": "c2d42cbcd4b0ba32837af8176d163a01bc3a2949e03318186d5d95b8bd3861cd",
+    "ablation/results/summary.json": "469faa130476bd16967e00e5ae4935a2409d49e8497069ec63a4cb859294445c",
+    "ablation/verify.py": "193dea16960ebb2d8577780b90708eb115e84e5f250f9aaf5eb700517e0e7eca"
+  },
+  "status": "verified"
+}

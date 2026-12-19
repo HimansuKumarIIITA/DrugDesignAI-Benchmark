@@ -1,3 +1,5 @@
+> Historical archive. See [the post-v1 SAFC analysis](safc_post_v1.md) for the corrected graph-based pipeline and results. The figures and metrics below were not produced by the same model.
+
 # SAFC status and scope
 
 ## Implemented BRAF branch

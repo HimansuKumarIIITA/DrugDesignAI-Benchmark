@@ -6,9 +6,9 @@ artifacts, scores, and scientific status are not interchangeable.
 | Backend ID | Representation | Target head | Result status | Score field |
 |---|---|---|---|---|
 | `engineered_extra_trees_v1` | Historical engineered 128-D complex vectors, averaged over 50 conformations | 75-model ExtraTrees ensemble | Retained historical analysis | `safc_extra_trees_score` |
-| `equiscore_tl_v1` | Official frozen EquiScore graph encoder and ligand-pooled 128-D representation, averaged over 50 conformations | Repeated scaffold-CV `128 -> 64 -> 32 -> 1` DNN | Smoke validated; results not yet recomputed | `safc_equiscore_tl_score` |
+| `equiscore_tl_v1` | Official frozen EquiScore graph encoder and ligand-pooled 128-D representation, averaged over 50 conformations | Repeated scaffold-CV `128 -> 64 -> 32 -> 1` DNN | Post-v1 BRAF candidate scoring recomputed; release review pending | `safc_equiscore_tl_score` |
 
-The first backend is the source of the currently published repository tables,
+The first backend is the source of the historical repository tables,
 metrics, rankings, and figures. Its feature builder is not the EquiScore graph
 encoder, so those outputs must be called engineered-feature ExtraTrees results.
 They remain available as a historical or sensitivity-analysis backend.
@@ -32,12 +32,12 @@ implementation_only -> smoke_validated -> cv_recomputed
 Only `paper_result` may be cited as the result used in a revised manuscript or
 replacement figure. Advancing to that status is a deliberate release decision;
 the code does not do so automatically. The implementation was added after
-bioRxiv v1, and future true EquiScore-TL results must be described as a
+bioRxiv v1, and the new EquiScore-TL results are a
 post-v1 recomputation.
 
-The 1,117 generated candidates have all 55,850 external docking poses. The
-128,500 training poses were not retained, so they must be regenerated before
-the true EquiScore-TL head can be trained. Historical serialized arrays are not
+For the [post-v1 analysis](safc_post_v1.md), all 128,500 training and
+55,850 candidate poses were regenerated using corrected box centres. This
+is separate from the original smoke test. Historical serialized arrays are not
 accepted as a substitute. See
 `scripts/06_safc/equiscore_tl/README.md` for the executable contract.
 

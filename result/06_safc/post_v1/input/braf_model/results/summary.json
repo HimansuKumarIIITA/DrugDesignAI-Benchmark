@@ -1,0 +1,107 @@
+{
+  "encoder": {
+    "adapter_source_sha256": "3e5b4b2f962e3c1679c8a64339d4552182fb0dca0d60d72affd1c049712b1b88",
+    "backend_id": "equiscore_tl_v1",
+    "backend_status": "smoke_validated",
+    "batch_size": 16,
+    "checkpoint_environment_repository": "https://github.com/TeletcheaLab/CADD-EquiScore.git",
+    "checkpoint_environment_revision": "15a13585cb650c2d0288e4e51fb100a5076b5f8c",
+    "checkpoint_environment_sha256": "b2fa97a75f8b82b555e9da2a7d9555a4df7892ffae5d3b15ed89c3694e81a507",
+    "checkpoint_profile": "leadopt",
+    "checkpoint_role": "Dynamic-GLEP-lineage 128-D representation",
+    "checkpoint_sha256": "c6b16a457917c33fc1be963108aac93b548f1f78f8c3be534c2f3e04dbd328ba",
+    "config_path": "config/06_safc/equiscore_tl.yaml",
+    "config_sha256": "2cbd63159a7ac6f65ed5fb5a62136d8982dc50560ae4d125ad920f77a847a62f",
+    "device": "cpu",
+    "embedding_dimension": 128,
+    "embedding_hook": "EquiScore.MLP_layer.forward_pre_hook",
+    "frozen_backbone": true,
+    "label_column": "label",
+    "label_source": "retained_binary_label",
+    "label_threshold": null,
+    "mode": "local_batch_revision",
+    "official_classifier_probability_is_diagnostic_only": true,
+    "paper_revision": "fd68209dce4e48cff91919aa27a28e5fb669b9e9",
+    "representation": "ligand_masked_weight_and_sum",
+    "runner_sha256": "56b2a0e46f3e77718a0b769fd24f314acd96541e2b19b369f249d3440d7b3dea",
+    "runtime_versions": {
+      "biopython": "1.88",
+      "dgl": "1.1.3",
+      "mdanalysis": "2.9.0",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "prolif": "1.0.0",
+      "python": "3.10.21",
+      "rdkit": "2026.3.6",
+      "scikit_learn": "1.7.2",
+      "scipy": "1.15.2",
+      "torch": "2.1.2"
+    },
+    "schema_version": 1,
+    "smoke_sha256": "f66c004c0dd2da6c6b23f3f63d0d184a8830eff52edae675a43f5e79efed8dd8",
+    "topology_sha256": "c70eccd0bf6df37852c59f07dd512fde91b05d01edae8afcf1c552c9c43f3efd",
+    "upstream_license": "MIT",
+    "upstream_repository": "https://github.com/Intelligent-Drug-Discovery-Lab/EquiScore.git",
+    "upstream_revision": "8b2a9289cf7d181fa49de6ac6712260e8c500c4a"
+  },
+  "metrics": {
+    "candidates": {
+      "n": 1117,
+      "n_numerically_above_or_equal_0_5": 545,
+      "n_retry": 8,
+      "n_special_h": 1,
+      "n_unique_keys": 1113,
+      "n_without_retries": 1109,
+      "n_without_retries_or_special_h": 1108
+    },
+    "oof": {
+      "ecfp4_lr": {
+        "average_precision": 0.9957507926640596,
+        "balanced_accuracy": 0.8691821651384819,
+        "fn": 15,
+        "fp": 76,
+        "roc_auc": 0.9771628934681916,
+        "sensitivity": 0.9933978873239436,
+        "specificity": 0.7449664429530202,
+        "tn": 222,
+        "tp": 2257
+      },
+      "ecfp4_rf": {
+        "average_precision": 0.998218738723185,
+        "balanced_accuracy": 0.8535867047925134,
+        "fn": 2,
+        "fp": 87,
+        "roc_auc": 0.9876952571131487,
+        "sensitivity": 0.9991197183098591,
+        "specificity": 0.7080536912751678,
+        "tn": 211,
+        "tp": 2270
+      },
+      "negated_best_vina": {
+        "average_precision": 0.9239960510806964,
+        "roc_auc": 0.6656177627847624
+      },
+      "negated_mean_vina": {
+        "average_precision": 0.8294955663404134,
+        "roc_auc": 0.3214778393515455
+      },
+      "safc_equiscore_tl": {
+        "average_precision": 0.9829319074040891,
+        "balanced_accuracy": 0.6358499149257965,
+        "fn": 46,
+        "fp": 211,
+        "roc_auc": 0.8906855562907646,
+        "sensitivity": 0.9797535211267606,
+        "specificity": 0.29194630872483224,
+        "tn": 87,
+        "tp": 2226
+      }
+    }
+  },
+  "output_sha256": {
+    "oof_predictions.csv": "4ccb01b666f451a29055afbee8e67b5157d23089008c70f90da11542fcac24ff"
+  },
+  "scope": "Reduced statistical replay inputs. The identifiers and scaffold groups are ordinal keys.",
+  "source_summary_sha256": "d505d0c8c203f294a48ebcb963d7de6cc443356868335641a5112af72e740dfd",
+  "status": "complete"
+}

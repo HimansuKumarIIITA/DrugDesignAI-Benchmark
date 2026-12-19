@@ -1,0 +1,22 @@
+{
+  "commit": "fd68209dce4e48cff91919aa27a28e5fb669b9e9",
+  "sha256": "79c82ffcaab7e5b73886796a9e031850dd078c29f34e2f02178ed57103403436",
+  "n_molecules": 73501,
+  "targets": 65,
+  "n_boot": 10000,
+  "n_tools": 12,
+  "seed": 20261219,
+  "max_formula_error": 2.842170943040401e-14,
+  "max_plot_quartile_error": 1.3193107094300327e-06,
+  "median_raw_mad_min": 0.49250000000000016,
+  "friedman_chi2": 361.17386626499564,
+  "df": 11,
+  "p": 1.0452496028791204e-70,
+  "scope": "Unitless standardized scores. Equal-weight targets, not random seeds or binding free energies.",
+  "id_status": {
+    "existing_current_index": 60788,
+    "linked_exact_workflow_target_smiles": 12667,
+    "source_row_match_smiles_differs": 38,
+    "ambiguous_workflow_target_smiles": 8
+  }
+}

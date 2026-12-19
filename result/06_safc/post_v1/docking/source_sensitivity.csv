@@ -1,0 +1,8 @@
+source,included,attempted,inclusion_pct,PFM_minus_MolJO_z,FlowMol_minus_PFM_pp,FlowMol_minus_Pocket2Mol_pp
+all,65,176,36.93,0.613299,39.75384,2.0
+ADB,38,61,62.3,0.763017,41.099348,1.0
+PB,23,40,57.5,0.488251,38.816327,11.343434
+PL,4,75,5.33,0.205304,37.222222,-6.772727
+without_ADB,27,,,0.264753,38.816327,10.0
+without_PB,42,,,0.737377,41.099348,0.0
+without_PL,61,,,0.625583,39.75384,2.0

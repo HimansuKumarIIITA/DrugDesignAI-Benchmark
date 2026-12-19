@@ -1,0 +1,13 @@
+cohort,top_k,n,n_three,n_any_nonnegative,mean_heavy,median_heavy,median_nonnegative,n_opt_exception,n_dg
+all_rows,10,1117,0,10,49.4,50.5,13.5,3,1
+all_rows,50,1117,0,47,46.74,48.0,8.0,15,1
+all_rows,100,1117,1,90,44.7,47.0,6.0,22,1
+all_rows,1117,1117,180,242,30.664279319606088,30.0,0.0,49,8
+unique_key,10,1113,0,10,49.4,50.5,13.5,3,1
+unique_key,50,1113,0,46,46.56,48.0,8.0,14,1
+unique_key,100,1113,2,89,44.58,47.0,6.0,21,1
+unique_key,1113,1113,180,238,30.623539982030547,30.0,0.0,48,8
+standard_converged,10,1059,0,10,47.8,49.5,8.5,0,0
+standard_converged,50,1059,1,44,44.3,46.5,7.0,0,0
+standard_converged,100,1059,2,83,42.59,43.0,5.0,0,0
+standard_converged,1059,1059,178,207,30.18130311614731,30.0,0.0,0,0
