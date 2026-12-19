@@ -15,3 +15,5 @@ data/05_admet/** and result/05_admet/**	mixed	Project tables/analysis may be CC-
 ChEMBL/PDB-linked/source-provided records	third-party source terms	Project curation and analysis do not relicense underlying source records.
 upstream code, weights, catalogs, indices, and environments	not covered	Obtain separately under each provider's license; no redistribution right is inferred.
 held BRAF training ZIP	hold / mixed rights	Contains legacy material and bundled Vina-GPU; curate and review rights before publication.
+scripts/06_safc/post_v1/**	Apache-2.0	Original analysis and reference code only; upstream implementations and weights are excluded.
+doc/safc_post_v1.md; result/06_safc/post_v1/**	CC-BY-4.0 for original contributions only	Project documentation, analysis and derived summaries; underlying BRAF, ChEMBL, BindingDB, structure and generated-molecule records remain subject to their own terms.

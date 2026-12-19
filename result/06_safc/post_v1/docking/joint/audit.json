@@ -1,0 +1,14 @@
+{
+  "source": "fd68209dce4e48cff91919aa27a28e5fb669b9e9",
+  "seed": 20261219,
+  "draws": 10000,
+  "unit": "target",
+  "scale": "fraction, not percent",
+  "statistic": "Friedman",
+  "chi2": 259.53919629231893,
+  "df": 11,
+  "p": 2.8015986645684724e-49,
+  "sa_changed": 52,
+  "joint_changed": 7,
+  "largest_abs_change_in_workflow_median": 0.0
+}

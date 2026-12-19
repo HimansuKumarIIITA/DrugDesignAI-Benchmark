@@ -1,0 +1,21 @@
+cohort,method,metric,n,positive,groups,estimate,lower,upper,interval
+TNIK-development,safc,roc_auc,348,273,188,0.8327228327228328,0.7575642852654266,0.8943059413580247,scaffold percentile
+TNIK-development,safc,average_precision,348,273,188,0.9504568483008606,0.9134867802758921,0.9739803554425662,scaffold percentile
+TNIK-development,safc,balanced_accuracy,348,273,188,0.5,0.5,0.5,scaffold percentile
+TNIK-development,safc,sensitivity,348,273,188,1.0,1.0,1.0,scaffold percentile
+TNIK-development,safc,specificity,348,273,188,0.0,0.0,0.0,scaffold percentile
+TNIK-development,ecfp4_lr,roc_auc,348,273,188,0.9507692307692308,0.908570404903266,0.9794103462332172,scaffold percentile
+TNIK-development,ecfp4_lr,average_precision,348,273,188,0.9877197844181391,0.9698802783101736,0.9958246940998011,scaffold percentile
+TNIK-development,ecfp4_lr,balanced_accuracy,348,273,188,0.8293772893772893,0.7715940271024028,0.8815477862493312,scaffold percentile
+TNIK-development,ecfp4_lr,sensitivity,348,273,188,0.9120879120879121,0.8333333333333334,0.9642857142857143,scaffold percentile
+TNIK-development,ecfp4_lr,specificity,348,273,188,0.7466666666666666,0.6338028169014085,0.84375,scaffold percentile
+TNIK-assay,safc,roc_auc,37,34,22,0.6078431372549019,0.43137254901960786,0.7745098039215687,stratified compound percentile (exploratory)
+TNIK-assay,safc,average_precision,37,34,22,0.9603556926698005,0.9364936225903561,0.9796309234866132,stratified compound percentile (exploratory)
+TNIK-assay,safc,balanced_accuracy,37,34,22,0.5,,,not estimated (3 controls)
+TNIK-assay,safc,sensitivity,37,34,22,1.0,0.8971820757409873,1.0,exact binomial
+TNIK-assay,safc,specificity,37,34,22,0.0,0.0,0.7075982261787133,exact binomial
+TNIK-assay,ecfp4_lr,roc_auc,37,34,22,0.8235294117647058,0.6764705882352942,0.9411764705882353,stratified compound percentile (exploratory)
+TNIK-assay,ecfp4_lr,average_precision,37,34,22,0.9841137693485891,0.9697285059440827,0.9952305246422893,stratified compound percentile (exploratory)
+TNIK-assay,ecfp4_lr,balanced_accuracy,37,34,22,0.8823529411764706,,,not estimated (3 controls)
+TNIK-assay,ecfp4_lr,sensitivity,37,34,22,0.7647058823529411,0.5882921580926911,0.8925381842249919,exact binomial
+TNIK-assay,ecfp4_lr,specificity,37,34,22,1.0,0.2924017738212867,1.0,exact binomial

@@ -16,7 +16,13 @@ Zhou<sup>1,*</sup>
 work. See [Citation](#citation) for affiliations, correspondence information,
 and a copyable citation.
 
-## Abstract
+> **SAFC correction (post-v1).** The archived BRAF scores and figures used
+> engineered features and ExtraTrees, not the graph encoder described in the
+> abstract. The [separate EquiScore-TL analysis](doc/safc_post_v1.md) provides
+> recomputed scores, validation against docking and fingerprint baselines, and
+> instructions for reproducing the statistics. The v1 abstract below is unchanged.
+
+## Abstract (bioRxiv v1)
 
 Generative artificial intelligence is accelerating molecular design, yet the
 relative suitability of available models for different targets and stages of
@@ -69,7 +75,7 @@ assessment, and state-aware functional prioritization.*
 - 73,501 complete docking/QED/SA records over a 65-target common cohort, with target normalization, ranks, threshold analysis, and Pareto results.
 - An authoritative 114,429-row molecule-validity cohort, complete ADMET-AI predictions for 112,035 unique SMILES, 114,426 ADME score rows, and a 113,888-row toxicity cohort.
 - Portable ADME analysis, toxicity harmonization/statistics, and figure-generation scripts.
-- BRAF SAFC materials: 2,570 labeled ligands, a 600-candidate/50-selected three-state receptor record, 50 PDB/PDBQT receptor pairs, 75 selected ExtraTrees estimators, generated-candidate features, 1,117 final scores, and result figures.
+- BRAF SAFC materials: 2,570 labeled ligands, a 600-candidate/50-selected three-state receptor record, 50 PDB/PDBQT receptor pairs, historical ExtraTrees artifacts and separate post-v1 EquiScore-TL scores for 1,117 records.
 - One manually drawn benchmark overview workflow figure in PNG and PDF format, with recorded checksums.
 
 ## Task domains
@@ -142,7 +148,7 @@ and [workflow mapping](doc/workflow_versions_and_repositories.tsv).
 - [ADMET input data](data/05_admet/README.md): authoritative validity, unique-SMILES ADME predictions, and harmonized toxicity cohort.
 - [ADMET results](result/05_admet/README.md): molecule-, target-, workflow-, endpoint-, and statistical outputs.
 - [BRAF receptor selection](data/06_safc/braf_application/receptor_ensemble/receptor_selection_manifest.csv): 600 candidates, 50 selected receptors, and repository paths for the included structures.
-- [BRAF generated-candidate scores](result/06_safc/braf_safc_scores/all_12_workflows_braf_3skc_safc_extra_trees.csv): 1,117 molecules with complete 50-conformation coverage.
+- [Historical BRAF ExtraTrees generated-candidate scores](result/06_safc/braf_safc_scores/all_12_workflows_braf_3skc_safc_extra_trees.csv): 1,117 molecules with complete 50-conformation coverage.
 
 ## Benchmark asset verification
 
@@ -165,24 +171,22 @@ The retained BRAF label set contains 2,570 CHEMBL5145 ligands with a
 source-provided binary class: 2,272 positive and 298 negative records. The
 repository consumes those labels directly and does not infer a BRAF activity
 cutoff from `pActivity`. Fifty receptors were selected from 600 final-window
-candidates: 18 from 2FB8, 22 from 1UWH, and 10 from 3SKC. The selected ExtraTrees head achieved OOF ROC-AUC 0.9563 and PR-AUC
+candidates: 18 from 2FB8, 22 from 1UWH, and 10 from 3SKC. The historical ExtraTrees head achieved OOF ROC-AUC 0.9563 and PR-AUC
 0.9937 under five-fold scaffold CV. These are internal model-selection
 estimates, not external-test performance.
 
-The final table contains 1,117 scored rows from 12 workflows and 1,113 unique
+The historical table contains 1,117 scored rows from 12 workflows and 1,113 unique
 canonical structures. Every row has 50-conformation coverage. Detailed
 provenance, qualifications, and paths are in the
 [BRAF case-study report](doc/safc_braf_case_study.md) and
 [SAFC scope audit](doc/safc_status_and_scope.md).
 
-The retained scores use the historical engineered-feature ExtraTrees backend;
-they are not EquiScore embeddings. A separate, true
-[SAFC-EquiScore-TL backend](scripts/06_safc/equiscore_tl/README.md) now pins and
-executes the official EquiScore graph encoder without overwriting the retained
-path. Its CV metrics and 1,117 candidate scores are explicitly pending
-recomputation because the 128,500 training poses were not retained. The two
-backend identities and result-status rules are summarized in
-[SAFC backend identities](doc/safc_backends.md).
+The [post-v1 results](doc/safc_post_v1.md) include new BRAF
+[candidate scores](result/06_safc/post_v1/candidates.csv) after re-docking,
+[scaffold-CV results](result/06_safc/post_v1/expected/performance.csv) and a
+TNIK evaluation summary. The replay script joins both rankings by molecule UID. Historical engineered-feature ExtraTrees scores
+are retained under their original names, not relabeled as EquiScore.
+See [backend status rules](doc/safc_backends.md).
 
 Original MD trajectories, the 550 unselected candidate receptor structures, training
 ligand PDBQTs, raw docking poses, and 46 GB of serialized training graphs are

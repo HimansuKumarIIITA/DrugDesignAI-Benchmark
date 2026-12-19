@@ -8,7 +8,7 @@ replace the retained BRAF results or the scripts under `../braf_application/`.
 | Backend ID | Representation and head | Current status | Output column |
 |---|---|---|---|
 | `engineered_extra_trees_v1` | Historical engineered 128-D complex features, mean aggregation, ExtraTrees | Retained historical result; 1,117 scores remain valid under this method | `safc_extra_trees_score` |
-| `equiscore_tl_v1` | Pinned official EquiScore graph encoder, frozen 128-D pooled representation, mean aggregation, BRAF `128 -> 64 -> 32 -> 1` head | Smoke validated; CV and candidate scores must be recomputed | `safc_equiscore_tl_score` |
+| `equiscore_tl_v1` | Pinned official EquiScore graph encoder, frozen 128-D pooled representation, mean aggregation, BRAF `128 -> 64 -> 32 -> 1` head | Smoke test here; post-v1 BRAF CV and candidate results in the separate revision package | `safc_equiscore_tl_score` |
 
 The historical feature arrays are **not** EquiScore embeddings. No script in
 this directory accepts them. This prevents the previous results from being
@@ -168,19 +168,14 @@ modules. Training writes every fold into a sibling staging directory, verifies
 the complete set, and only then replaces the published model directory as one
 unit; starting a replacement run invalidates any downstream scoring status.
 
-## Current data boundary
+## Original data boundary
 
-The 1,117 generated candidates retain all 55,850 PDBQT poses in the external
-SAFC workspace. The 128,500 training pose files required for 2,570 ligands
-against 50 receptors were not found. The 46 GB historical PKL collection
-contains engineered arrays, not official EquiScore inputs. Consequently:
+The following describes the original smoke test only. A later [separate analysis](../../../doc/safc_post_v1.md) regenerated all BRAF poses using corrected box centres and fitted both BRAF and TNIK heads. Its results and provenance are isolated from these original smoke-test inputs.
 
-- candidate preprocessing can be run now;
-- the supervised BRAF head requires the training ligands to be redocked;
-- there are no new EquiScore-TL CV metrics or candidate scores in the
-  repository yet;
-- bioRxiv v1 predates this implementation, so future recomputed results must be
-  described as post-v1 results rather than retroactively attributed to v1.
+At the time of the original smoke test, candidate poses were available but
+the 128,500 training pose files were not. The historical 46 GB PKL collection
+contains engineered arrays, not official EquiScore inputs. The smoke test
+itself produced neither cross-validation metrics nor candidate scores.
 
 Both official checkpoint profiles pass a pinned golden upstream-sample
 graph/model forward contract: 414 nodes, 1,308 graph edges, and 16 ProLIF atom
